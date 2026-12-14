@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neoclease Website Redesign — Case Study · Mia Vassilovski</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="A UX/UI case study: redesigning and programming a gene-editing biotech's website into a fast, accessible, responsive site built on a real design system.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__brand">Mia Vassilovski</a>
+    <button class="nav__toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <nav class="nav__links" id="menu">
+      <a href="index.html">Home</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="assets/Mia-Vassilovski-Resume.pdf" target="_blank">Resume</a>
+      <a href="index.html#contact" class="nav__cta">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<!-- IN-PAGE SECTION NAV -->
+<div class="subnav">
+  <div class="subnav__inner">
+    <a href="index.html#work" class="subnav__back">&larr; Back to work</a>
+    <button class="subnav__toggle" aria-expanded="false" aria-controls="subnavLinks" onclick="var o=this.getAttribute('aria-expanded')==='true'; this.setAttribute('aria-expanded', o?'false':'true'); document.getElementById('subnavLinks').classList.toggle('open')">On this page <span class="chev">&#9662;</span></button>
+    <div class="subnav__links" id="subnavLinks">
+      <a href="#top">Top</a>
+      <a href="#overview">Overview &amp; problem</a>
+      <a href="#decisions">Design decisions</a>
+      <a href="#d-home" class="subnav__sub">Home</a>
+      <a href="#d-science" class="subnav__sub">Science &amp; Technology</a>
+      <a href="#d-news" class="subnav__sub">News</a>
+      <a href="#d-company" class="subnav__sub">Our Company</a>
+      <a href="#d-contact" class="subnav__sub">Contact</a>
+      <a href="#system">Design system</a>
+      <a href="#access">Accessibility</a>
+      <a href="#outcome">Outcome</a>
+      <a href="https://neoclease.ai" target="_blank" class="subnav__cta">Visit the live site &#8599;</a>
+    </div>
+  </div>
+</div>
+
+<section class="cs-hero" id="top">
+  <div class="wrap prose">
+    <span class="eyebrow">Marketing Technologist Internship · Neoclease</span>
+    <h1>A UX redesign of a biotech website, from template to product</h1>
+    <p class="lead">As the Marketing Technologist intern, I led the UX/UI redesign of the entire Neoclease site, reworking the information architecture, building a reusable visual system, and turning a busy template into a fast, accessible, responsive experience.</p>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:8px;">
+      <a href="https://neoclease.ai" target="_blank" class="btn btn--primary">Visit the live site &#8599;</a>
+      <a href="#decisions" class="btn btn--outline">Read the decisions &#8595;</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:36px;">
+    <div class="cs-hero__meta">
+      <div><div class="k">My role</div><div class="v">UX/UI design &amp; front-end build</div></div>
+      <div><div class="k">Type</div><div class="v">Full site redesign</div></div>
+      <div><div class="k">Deliverables</div><div class="v">5 rebuilt pages, a design system, an accessible codebase</div></div>
+      <div><div class="k">Focus</div><div class="v">UX/UI, information architecture &amp; accessibility</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- The redesigned homepage, as evidence -->
+<section class="section--tight">
+  <div class="wrap">
+    <div class="cs-banner" style="background:#EAF1F6; min-height:0; padding:22px;">
+      <img src="assets/neoclease-card.png" alt="The redesigned Neoclease homepage, a navy hero reading 'Halting genetic diseases, one edit at a time'" style="width:100%; height:auto; display:block; border-radius:12px; box-shadow:var(--shadow-sm);">
+    </div>
+    <!-- <p class="cap" style="text-align:center; margin-top:14px;">The redesigned homepage: a benefit-led promise, the lead program surfaced high in the visual hierarchy, and a clean, scannable UI.</p> -->
+  </div>
+</section>
+
+<section class="section" id="overview">
+  <div class="wrap prose">
+    <span class="eyebrow">Overview</span>
+    <h2>Giving a strong company a site to match</h2>
+    <p><strong>The problem:</strong> Neoclease is a gene-editing company with grants, press, and a Parkinson's program, but its site struggled to carry that weight. Pages were dense, dated, and broke on small screens, and its strongest proof points sat buried in a blog and lost in wall-to-wall text. For a company trying to win investors, partners, and talent, that was a real liability.</p>
+    <p style="margin-top:14px;"><strong>The solution:</strong> I redesigned and programmed the entire site myself in HTML, CSS, and JavaScript, using Claude Code alongside my front-end and computer science background. The result is a custom-coded, accessible, responsive experience that leads with the science, surfaces that credibility on the homepage, and unifies every page under a reusable visual system. I directed the build, then wrote and refined the markup, the shared design-system styles, and the logic behind the news archive, mobile navigation, and the interactive process visual, so the team owns a codebase they can extend themselves, not a locked template.</p>
+  </div>
+</section>
+
+<section class="section band-cream" id="decisions">
+  <div class="wrap prose">
+    <span class="eyebrow">Design decisions</span>
+    <h2>What I changed, and why</h2>
+    <p>I worked page by page. Here's what the old site did, what I changed, and the UX reason behind it.</p>
+  </div>
+
+  <!-- HOME -->
+  <div class="wrap prose d-sec" id="d-home" style="margin-top:28px;">
+    <h3>Home: leading with the promise</h3>
+    <p>My goal was a homepage anyone could understand before diving into the science. I opened with a benefit-driven promise, <strong>&ldquo;Halting genetic diseases, one edit at a time,&rdquo;</strong> and surfaced the lead program (LRRK2 / Parkinson's) as a card high on the page, so the strongest proof point shows without scrolling.</p>
+  </div>
+
+  <div class="wrap" style="margin-top:20px;">
+    <div class="ba-compare">
+      <!-- OLD HOME -->
+      <div class="ba-item is-before">
+        <div class="ba-tag"><span class="d"></span>Before &middot; the old homepage</div>
+        <div class="mock">
+          <div class="mock__bar"><i></i><i></i><i></i><span class="mock__url">neoclease.com</span></div>
+          <img class="ba-shot" src="assets/Old-Neoclease-Web-Photos/OLD-HOME-1.jpg" alt="Old Neoclease homepage: an abstract category headline over paragraphs of vision copy.">
+        </div>
+      </div>
+      <!-- NEW HOME -->
+      <div class="ba-item is-after">
+        <div class="ba-tag"><span class="d"></span>After &middot; my redesign</div>
+        <div class="mock">
+          <div class="mock__bar"><i></i><i></i><i></i><span class="mock__url">neoclease.ai</span></div>
+          <img class="ba-shot" src="assets/New-Neoclease-Web-Photos/new-home.jpg" alt="Redesigned Neoclease homepage: a benefit-led promise headline with the LRRK2 / Parkinson's lead program surfaced as a card above the fold.">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-top:20px;">
+    <div class="moves">
+      <p class="moves__lab">Changes</p>
+      <ul>
+        <li><strong>Led with the promise (visual hierarchy).</strong> The old homepage opened on an abstract category line and paragraphs of vision copy, so you had to read before learning what the company makes. I opened with a concrete promise and surfaced the LRRK2 / Parkinson's program as a card above the fold, so the strongest proof point shows without scrolling.</li>
+        <li><strong>Moved credibility into view (social proof).</strong> Grants, press, and partner support sat stranded in the blog. I brought that credibility onto the homepage, where people actually look.</li>
+        <li><strong>Made the homepage a navigation hub (wayfinding).</strong> The old site never used the homepage to route people onward. I turned each block into a deliberate entry point, with The science, The pipeline, Meet the Team, and Get in Touch buttons, so the homepage connects the whole site into one digestible page.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SCIENCE -->
+  <div class="wrap prose d-sec d-div" id="d-science">
+    <h3>Science &amp; Technology: making the evidence visible</h3>
+    <p>I made the science scannable: three uniform cards, each with a short line and a bold data point, plus an interactive process visual and an embedded product video.</p>
+  </div>
+
+  <div class="wrap" style="margin-top:20px;">
+    <div class="ba-compare">
+      <!-- OLD TECH -->
+      <div class="ba-item is-before">
+        <div class="ba-tag"><span class="d"></span>Before &middot; the old technology page</div>
+        <div class="mock">
+          <div class="mock__bar"><i></i><i></i><i></i><span class="mock__url">neoclease.com/technology</span></div>
+          <img class="ba-shot" src="assets/Old-Neoclease-Web-Photos/OLD-TECH-PAGE.jpg" alt="Old Neoclease technology page: real differentiators explained only in blocks of running text, with no data or scannable structure.">
+        </div>
+        <p class="ba-cap"><strong>What it did:</strong> explained real differentiators, specificity, efficacy, targeting, but only in blocks of running text. Nothing was scannable and no data anchored the claims.</p>
+      </div>
+      <!-- NEW SCIENCE -->
+      <div class="ba-item is-after">
+        <div class="ba-tag"><span class="d"></span>After &middot; my redesign</div>
+        <div class="mock">
+          <div class="mock__bar"><i></i><i></i><i></i><span class="mock__url">neoclease.ai/science</span></div>
+          <img class="ba-shot" src="assets/New-Neoclease-Web-Photos/new-science.jpg" alt="Redesigned science page: evidence-led differentiators with bold data points and a full closed-loop design pipeline visual.">
+        </div>
+        <p class="ba-cap"><strong>What I did:</strong> made the science evidence-led, three uniform cards with bold data points and a step-by-step platform visual, so the differentiators are legible at a glance.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-top:20px;">
+    <div class="grid-2">
+      <div class="mini"><div class="num">&#10022;</div><h4>Three uniform cards</h4><p><strong>Principle: comparison &amp; consistency.</strong> Same eyebrow, one line of text, one bold data point each, so the eye compares them instantly.</p></div>
+      <div class="mini"><div class="num">&#10022;</div><h4>Data as the hero</h4><p><strong>Principle: show, don't tell.</strong> Large stat blocks (amino-acid class, PAM reach, identity to reference) turn &ldquo;we're more precise&rdquo; into visible evidence.</p></div>
+      <div class="mini"><div class="num">&#10022;</div><h4>An end-to-end process visual</h4><p><strong>Principle: progressive disclosure.</strong> A step sequence replaces paragraphs describing how the platform works, making the pipeline legible at a glance.</p></div>
+      <div class="mini"><div class="num">&#10022;</div><h4>Embedded video, clean player</h4><p><strong>Principle: keep the page calm.</strong> A &ldquo;Watch a video&rdquo; pop-up gives space to show the product in motion without cluttering the layout.</p></div>
+    </div>
+  </div>
+
+  <!-- LIVE INTERACTIVE: the process visual, exactly as I built it -->
+  <div class="wrap prose" style="margin-top:60px;">
+    <span class="eyebrow">Try it &middot; live element from the site</span>
+    <h3>The process visual, running</h3>
+    <p>This is the actual interactive I built for the Science page, not a screenshot. It auto-advances through the platform's seven stages; pause it, or click any stage to read what happens there. Bringing it into the case study lets the pipeline explain itself.</p>
+  </div>
+
+  <div class="wrap" style="margin-top:16px;">
+    <div class="nc-loop">
+      <div class="loopcard">
+        <div class="loop-cap" id="loopCap">
+          <span class="k" id="hubK">Closed loop</span>
+          <b id="hubT">Closed-loop editor discovery</b>
+          <span id="hubD">design, simulate, validate, test, learn.</span>
+        </div>
+        <div class="loopwrap">
+          <svg class="loopsvg" viewBox="0 0 920 640" xmlns="http://www.w3.org/2000/svg">
+            <ellipse class="loop-ring" cx="460" cy="305" rx="320" ry="210"/>
+            <path d="M780,298 l12,0 l-6,12 z" fill="#9db4c2"/>
+            <path d="M466,515 l0,-12 l-12,6 z" fill="#9db4c2"/>
+            <path d="M140,312 l-12,0 l6,-12 z" fill="#9db4c2"/>
+            <g class="lnode" id="ln0" style="--c:#7c5cd6" onclick="loopGo(0)">
+              <rect x="365" y="43" width="190" height="104" rx="16"/>
+              <g class="ic" transform="translate(435,57) scale(1.5)">
+                <line x1="6" y1="4" x2="17" y2="9"/><line x1="6" y1="4" x2="17" y2="17"/>
+                <line x1="6" y1="12" x2="17" y2="9"/><line x1="6" y1="12" x2="17" y2="17"/>
+                <line x1="6" y1="20" x2="17" y2="9"/><line x1="6" y1="20" x2="17" y2="17"/>
+                <line x1="17" y1="9" x2="28" y2="12"/><line x1="17" y1="17" x2="28" y2="12"/>
+                <circle class="icf" cx="6" cy="4" r="2.2"/><circle class="icf" cx="6" cy="12" r="2.2"/><circle class="icf" cx="6" cy="20" r="2.2"/>
+                <circle class="icf" cx="17" cy="9" r="2.2"/><circle class="icf" cx="17" cy="17" r="2.2"/><circle class="icf" cx="28" cy="12" r="2.2"/></g>
+              <text class="n" x="460" y="35" text-anchor="middle">STEP 1</text>
+              <text class="t" x="460" y="128" text-anchor="middle">Generative design</text></g>
+            <g class="lnode" id="ln1" style="--c:#0fb2a6" onclick="loopGo(1)">
+              <rect x="615" y="122" width="190" height="104" rx="16"/>
+              <g class="ic" transform="translate(685,136) scale(1.5)"><path d="M3,4 H31 L20,15 V22 H14 V15 Z"/></g>
+              <text class="n" x="710" y="114" text-anchor="middle">STEP 2</text>
+              <text class="t" x="710" y="206" text-anchor="middle">Viability gate</text></g>
+            <g class="lnode" id="ln2" style="--c:#BD2E29" onclick="loopGo(2)">
+              <rect x="677" y="300" width="190" height="104" rx="16"/>
+              <g class="ic" transform="translate(747,314) scale(1.5)">
+                <rect class="icf" x="2" y="7" width="8" height="9" rx="1.5"/>
+                <rect x="12" y="7" width="9" height="9" rx="1.5"/>
+                <rect class="icf" x="23" y="7" width="8" height="9" rx="1.5"/>
+                <line x1="2" y1="20" x2="31" y2="20"/></g>
+              <text class="n" x="772" y="292" text-anchor="middle">STEP 3</text>
+              <text class="t" x="772" y="384" text-anchor="middle">Domain analysis</text></g>
+            <g class="lnode" id="ln3" style="--c:#2f74c0" onclick="loopGo(3)">
+              <rect x="504" y="442" width="190" height="104" rx="16"/>
+              <g class="ic" transform="translate(574,456) scale(1.5)">
+                <ellipse cx="17" cy="12" rx="15" ry="5.5"/>
+                <ellipse cx="17" cy="12" rx="15" ry="5.5" transform="rotate(60 17 12)"/>
+                <ellipse cx="17" cy="12" rx="15" ry="5.5" transform="rotate(120 17 12)"/>
+                <circle class="icf" cx="17" cy="12" r="3"/></g>
+              <text class="n" x="599" y="434" text-anchor="middle">STEP 4</text>
+              <text class="t" x="599" y="526" text-anchor="middle">MD simulation</text></g>
+            <g class="lnode" id="ln4" style="--c:#1d9e75" onclick="loopGo(4)">
+              <rect x="226" y="442" width="190" height="104" rx="16"/>
+              <g class="ic" transform="translate(296,456) scale(1.5)">
+                <circle cx="17" cy="12" r="9"/><circle cx="17" cy="12" r="3.5"/>
+                <line x1="17" y1="0" x2="17" y2="3"/><line x1="17" y1="21" x2="17" y2="24"/>
+                <line x1="5" y1="12" x2="8" y2="12"/><line x1="26" y1="12" x2="29" y2="12"/></g>
+              <text class="n" x="321" y="434" text-anchor="middle">STEP 5</text>
+              <text class="t" x="321" y="526" text-anchor="middle">Validation</text></g>
+            <g class="lnode" id="ln5" style="--c:#e0902f" onclick="loopGo(5)">
+              <rect x="53" y="300" width="190" height="104" rx="16"/>
+              <g class="ic" transform="translate(123,314) scale(1.5)">
+                <rect class="icf" x="4" y="14" width="6" height="8" rx="1"/>
+                <rect class="icf" x="14" y="8" width="6" height="14" rx="1"/>
+                <rect class="icf" x="24" y="3" width="6" height="19" rx="1"/></g>
+              <text class="n" x="148" y="292" text-anchor="middle">STEP 6</text>
+              <text class="t" x="148" y="384" text-anchor="middle">Ranking</text></g>
+            <g class="lnode" id="ln6" style="--c:#c0559b" onclick="loopGo(6)">
+              <rect x="115" y="122" width="190" height="104" rx="16"/>
+              <g class="ic" transform="translate(185,136) scale(1.5)">
+                <path d="M13,3 V10 L6,21 H28 L21,10 V3"/><line x1="11" y1="3" x2="23" y2="3"/><line x1="10" y1="16.5" x2="24" y2="16.5"/></g>
+              <text class="n" x="210" y="114" text-anchor="middle">STEP 7</text>
+              <text class="t" x="210" y="206" text-anchor="middle">Wet-lab &#8594; learn</text></g>
+          </svg>
+          <div class="loophub">
+            <img class="loop-editor" alt="Neoclease editor structure" src="assets/neoclease-platform-editor.png">
+          </div>
+        </div>
+        <p class="loop-foot"><b>Proprietary end-to-end.</b> Every step runs on Neoclease's own models and scripts and writes structured data into a shared training set, so high-throughput analysis continually informs the model for more precise generation.</p>
+        <div class="loop-controls">
+          <button id="loopPlay" type="button" onclick="loopToggle()">&#9208; Pause</button>
+          <span class="hint" id="loopHint">Auto-playing &middot; click any stage</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWS -->
+  <div class="wrap prose d-sec d-div" id="d-news">
+    <h3>News: a real system, not a default blog</h3>
+    <p>I turned the blog into a branded News section, a grid of the six most recent items, templated article pages, and a &ldquo;See past news&rdquo; archive that kicks in automatically once there are more than six.</p>
+  </div>
+
+  <div class="wrap" style="margin-top:20px;">
+    <div class="ba-compare">
+      <!-- OLD NEWS -->
+      <div class="ba-item is-before">
+        <div class="ba-tag"><span class="d"></span>Before &middot; the old blog</div>
+        <div class="mock">
+          <div class="mock__bar"><i></i><i></i><i></i><span class="mock__url">neoclease.com/blog</span></div>
+          <img class="ba-shot" src="assets/Old-Neoclease-Web-Photos/OLD-NEWS.jpg" alt="Old Neoclease blog: the company's grants, prizes and press sitting in a plain default Wix blog, disconnected from the homepage.">
+        </div>
+        <p class="ba-cap"><strong>What it did:</strong> the company's strongest social proof, grants, prizes, press, lived in a plain default blog, invisible from the homepage.</p>
+      </div>
+      <!-- NEW NEWS -->
+      <div class="ba-item is-after">
+        <div class="ba-tag"><span class="d"></span>After &middot; my redesign</div>
+        <div class="mock">
+          <div class="mock__bar"><i></i><i></i><i></i><span class="mock__url">neoclease.ai/news</span></div>
+          <img class="ba-shot" src="assets/New-Neoclease-Web-Photos/new-news.jpg" alt="Redesigned News section: a branded six-newest card grid with dates and a 'See past news' archive link.">
+        </div>
+        <p class="ba-cap"><strong>What I did:</strong> built a six-newest card grid with dates, templated article pages, and an automatic &ldquo;See past news&rdquo; archive so the page stays strong as posts accumulate.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap prose" style="margin-top:20px;">
+    <div class="callout callout--teal">
+      <div class="lab">Improved UX</div>
+      <p style="margin:8px 0 0; color:var(--ink);">The company's strongest social proof used to live in a disconnected blog, invisible from the homepage. A six-newest grid with automatic archive overflow keeps the page strong as posts accumulate, and adding a post is now a repeatable, documented step rather than a page-builder chore.</p>
+    </div>
+  </div>
+
+  <!-- COMPANY -->
+  <div class="wrap prose d-sec d-div" id="d-company">
+    <h3>Our Company: consolidated and consistent</h3>
+    <p>About and Team were two overlapping pages of text. I merged them into one Our Company page that opens with the team's values, so the people and the mission behind the science come through, then moves into a clean leadership grid.</p>
+  </div>
+
+  <div class="wrap" style="margin-top:20px;">
+    <div class="ba-compare">
+      <!-- OLD ABOUT + TEAM -->
+      <div class="ba-item is-before">
+        <div class="ba-tag"><span class="d"></span>Before &middot; two separate prose pages</div>
+        <div class="mock">
+          <div class="mock__bar"><i></i><i></i><i></i><span class="mock__url">neoclease.com/about &nbsp;+&nbsp; /team</span></div>
+          <img class="ba-shot" src="assets/Old-Neoclease-Web-Photos/old-company-combined.jpg" alt="Old Neoclease About and Team: the company story and the people split across two text-heavy pages that repeated each other.">
+        </div>
+        <p class="ba-cap"><strong>What it did:</strong> split the company story and the people across two text-heavy pages that repeated each other and didn't match the rest of the site.</p>
+      </div>
+      <!-- NEW OUR COMPANY -->
+      <div class="ba-item is-after">
+        <div class="ba-tag"><span class="d"></span>After &middot; one consolidated page</div>
+        <div class="mock">
+          <div class="mock__bar"><i></i><i></i><i></i><span class="mock__url">neoclease.ai/about</span></div>
+          <img class="ba-shot" src="assets/New-Neoclease-Web-Photos/new-about.jpg" alt="Redesigned Our Company page: About and Team consolidated into one page with values up top and a consistent leadership grid.">
+        </div>
+        <p class="ba-cap"><strong>What I did:</strong> merged About and Team into one Our Company page. It opens with the values that guide the team's mission, a reminder that there are people behind the science, then moves into a consistent leadership grid that keeps each founder's credentials front and center.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap prose" style="margin-top:20px;">
+    <div class="callout callout--plum">
+      <div class="lab">A small IA fix with an outsized effect</div>
+      <p style="margin:8px 0 0; color:var(--ink);"><strong>Principle: consistency.</strong> The same persistent navigation bar and mobile menu appear on every page, so the layout and wayfinding never change from one page to the next. That consistency is what makes the separate pages read as one coherent product instead of a set of disconnected documents.</p>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="wrap prose d-sec d-div" id="d-contact">
+    <h3>Contact: everywhere, by design</h3>
+    <p>Contact is the one action I wanted reachable from anywhere, because the whole reason the site exists is to get people to reach out. The old site never put Contact in the navigation at all, so the only way to find it was to scroll to the bottom of a page and hope it was there. I gave it a standing place in the nav on every page and still closed each page with it, so reaching the team is never more than a glance away. Every one of these choices was deliberate.</p>
+  </div>
+
+  <div class="wrap" style="margin-top:20px;">
+    <div class="ba-compare">
+      <!-- OLD CONTACT -->
+      <div class="ba-item is-before">
+        <div class="ba-tag"><span class="d"></span>Before &middot; buried in the footer</div>
+        <div class="mock">
+          <div class="mock__bar"><i></i><i></i><i></i><span class="mock__url">neoclease.com &nbsp;(page bottom)</span></div>
+          <img class="ba-shot" src="assets/Old-Neoclease-Web-Photos/OLD-CONTACT.jpg" alt="Old Neoclease contact area: a form tucked into the footer at the very bottom of the page, with no Contact link anywhere in the navigation.">
+        </div>
+        <p class="ba-cap"><strong>What it did:</strong> the old site had no Contact link in the navigation at all. The form lived in the footer, so the only way to reach it was to scroll to the bottom of a page and hope to find it.</p>
+      </div>
+      <!-- NEW CONTACT -->
+      <div class="ba-item is-after">
+        <div class="ba-tag"><span class="d"></span>After &middot; a dedicated page, one tap away</div>
+        <div class="mock">
+          <div class="mock__bar"><i></i><i></i><i></i><span class="mock__url">neoclease.ai/contact</span></div>
+          <img class="ba-shot" src="assets/New-Neoclease-Web-Photos/new-contact.jpg" alt="Redesigned Neoclease contact page: a Contact button emphasized in bold red at the top right of the navigation, alongside a simple message form and direct email.">
+        </div>
+        <p class="ba-cap"><strong>What I did:</strong> gave Contact its own page, reachable from a bold red button in the nav on every page, and paired a short form with a direct email so reaching out is effortless.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-top:20px;">
+    <div class="grid-2">
+      <div class="mini"><div class="num">&#10022;</div><h4>A standing Contact action</h4><p><strong>Principle: persistent access.</strong> Contact lives in the navigation on every page and closes every page with a &ldquo;Get in Touch&rdquo; banner, so the next step is always one tap away no matter where someone is or how far they have scrolled.</p></div>
+      <div class="mini"><div class="num">&#10022;</div><h4>Emphasized, not buried</h4><p><strong>Principle: visual emphasis.</strong> Where the old site hid Contact in the footer, I set it apart from the other links, farther right and in bold red as a button rather than plain text, so the primary action reads as the primary action instead of sitting flat among the navigation.</p></div>
+      <div class="mini"><div class="num">&#10022;</div><h4>You always know where you are</h4><p><strong>Principle: visibility of system status.</strong> The nav highlights the current page and section as you move, so people can identify their position on the site. On the old site nothing signaled where you were, so this was a deliberate change to keep people oriented.</p></div>
+      <div class="mini"><div class="num">&#10022;</div><h4>One clear place to convert</h4><p><strong>Principle: reduce friction.</strong> Because every path ends at the same warm Contact action, there is never a question of how to reach the team, which is exactly what a site built to start conversations should do.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="system">
+  <div class="wrap prose">
+    <span class="eyebrow">Design system</span>
+    <h2>The foundations: type, color, and iconography</h2>
+    <p>The old site was styled page by page, so nothing matched. I rebuilt it on the three foundations of visual design, typography, color, and iconography, defining each as a reusable token and coding them once in shared CSS. That is what gives every page a uniform style, and it lets the team add a page by reusing components instead of restyling from scratch.</p>
+  </div>
+
+  <!-- LOGO -->
+  <div class="wrap prose" style="margin-top:32px;">
+    <h3>Logo: fixing a name people misread</h3>
+    <p>Before any of that, I started with the logo. The original wove a DNA strand into the first letter. The idea was creative, but in practice the strand read as an extra character, so people saw &ldquo;Nueoclease,&rdquo; misspelled the name, and searched for the wrong thing, which surfaced misleading results and buried the real company. I redesigned the wordmark to keep the brand's navy and red but remove the DNA element, so the name reads exactly as it is spelled.</p>
+  </div>
+
+  <div class="wrap" style="margin-top:16px;">
+    <div class="ba-compare">
+      <div class="ba-item is-before">
+        <div class="ba-tag"><span class="d"></span>Before &middot; reads as &ldquo;Nueoclease&rdquo;</div>
+        <div class="logo-panel"><img src="assets/Old-Neoclease-Web-Photos/logo-old.png" alt="Old Neoclease logo: a DNA strand woven into the first letter, which made the name look like Nueoclease."></div>
+      </div>
+      <div class="ba-item is-after">
+        <div class="ba-tag"><span class="d"></span>After &middot; reads as &ldquo;Neoclease&rdquo;</div>
+        <div class="logo-panel"><img src="assets/New-Neoclease-Web-Photos/logo-new.png" alt="Redesigned Neoclease logo: a clean wordmark in the same navy and red with no DNA element, so the name reads clearly."></div>
+      </div>
+    </div>
+    <p class="ba-cap"><strong>Why it matters:</strong> a name people can read is a name they can find. Removing the ambiguity fixed misspelled searches and misleading results, and kept the brand recognizable everywhere it appears, from the header to the favicon.</p>
+  </div>
+
+  <!-- TYPOGRAPHY -->
+  <div class="wrap prose" style="margin-top:28px;">
+    <h3>Typography: one typeface, a real hierarchy</h3>
+    <p>The old pages mixed template fonts at similar sizes, so nothing signalled what to read first. I set the whole site in one highly legible typeface (Inter) on a defined type scale, using weight and size to build a clear typographic hierarchy, so every page has an obvious first, second, and third read.</p>
+  </div>
+  <div class="wrap" style="margin-top:16px;">
+    <div class="ba">
+      <div class="before">
+        <div class="lab">Before</div>
+        <p style="margin:8px 0 0; color:var(--ink);">Template defaults at near-identical weight and size. Headings and body barely differed, so the eye had no clear entry point.</p>
+      </div>
+      <div class="after">
+        <div class="lab">After</div>
+        <p style="margin:8px 0 0; color:var(--ink);">A single typeface on a fixed scale (eyebrow, heading, body) with weights 400&ndash;800 doing the ranking. Reading order is obvious at a glance.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLOR -->
+  <div class="wrap prose" style="margin-top:36px;">
+    <h3>Color: a 60-30-10 palette that carries meaning</h3>
+    <p>I built the palette on the 60-30-10 rule: a dominant neutral, a supporting tone, and one accent. Navy carries structure and trust, a soft tint handles backgrounds, and signal red is reserved for a single job, the primary action. Holding the accent to one role turns color itself into a wayfinding cue: red always means &ldquo;act here.&rdquo;</p>
+  </div>
+  <div class="wrap" style="margin-top:16px;">
+    <div class="grid-3">
+      <div class="mini" style="border-top:6px solid #024C7B;"><h4>Navy &middot; #024C7B</h4><p><strong>60 &middot; dominant.</strong> Structure, headers, trust.</p></div>
+      <div class="mini" style="border-top:6px solid #EAF1F6;"><h4>Navy Tint &middot; #EAF1F6</h4><p><strong>30 &middot; supporting.</strong> Section backgrounds.</p></div>
+      <div class="mini" style="border-top:6px solid #BC2A25;"><h4>Signal Red &middot; #BC2A25</h4><p><strong>10 &middot; accent.</strong> Reserved for the primary action.</p></div>
+      <div class="mini" style="border-top:6px solid #01324F;"><h4>Navy Dark &middot; #01324F</h4><p>Depth on hero and footer.</p></div>
+      <div class="mini" style="border-top:6px solid #F5F8FA;"><h4>Paper Soft &middot; #F5F8FA</h4><p>Neutral base for content.</p></div>
+    </div>
+  </div>
+
+  <!-- ICONOGRAPHY -->
+  <div class="wrap prose" style="margin-top:36px;">
+    <h3>Iconography: one consistent set</h3>
+    <p>The old site leaned on mismatched stock graphics. I drew a single family of line icons at a uniform stroke and size and paired each with a text label, so icons reinforce meaning rather than decorate. A consistent icon language also makes repeated patterns, like a step, a stat, or a program, instantly recognizable across pages.</p>
+  </div>
+  <div class="wrap" style="margin-top:16px;">
+    <div class="ba">
+      <div class="before">
+        <div class="lab">Before</div>
+        <p style="margin:8px 0 0; color:var(--ink);">Assorted stock imagery and clip-art at different styles and weights, visual noise that added little meaning.</p>
+      </div>
+      <div class="after">
+        <div class="lab">After</div>
+        <p style="margin:8px 0 0; color:var(--ink);">One line-icon set, uniform stroke and size, always paired with a label, used consistently in the process visual, cards, and nav.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPONENTS / ENGINEERING -->
+  <div class="wrap prose" style="margin-top:36px;">
+    <div class="callout callout--teal">
+      <div class="lab">A reusable component library</div>
+      <p style="margin:8px 0 0; color:var(--ink);">Those foundations feed a small library of UI patterns: buttons that clearly look like buttons, pill tags, cards, and section layouts, built up from elements to components to full page templates. Because the system lives in shared CSS and coded templates instead of a page builder, adding or editing a page means reusing components rather than rebuilding styles.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="access">
+  <div class="wrap prose">
+    <span class="eyebrow">Accessibility</span>
+    <h2>Designed for everyone, on every device</h2>
+    <p>Accessibility wasn't a pass at the end but shaped the visual choices from the start. The palette, the hierarchy, and the icon-plus-label pattern all exist partly so the site works for people with low vision, color-vision deficiencies, or a phone instead of a desktop.</p>
+  </div>
+  <div class="wrap prose" style="margin-top:28px;">
+    <h3>Responsive on every device</h3>
+    <p>The old site wasn't built for smaller screens. I rebuilt every layout to reflow from desktop to phone, so grids collapse to single columns, the navigation becomes a mobile menu, and tap targets stay comfortable. A lot of visitors arrive on a phone, and now the experience holds up wherever it opens.</p>
+  </div>
+  <div class="wrap" style="margin-top:24px;">
+    <div class="grid-2">
+      <div class="mini"><div class="num">&#10022;</div><h4>Contrast that meets WCAG</h4><p>Text and interface colors were checked for luminosity contrast against their backgrounds. Body and navy-on-white combinations clear the WCAG AA minimum of 4.5:1, so copy stays readable for low-contrast sensitivity.</p></div>
+      <div class="mini"><div class="num">&#10022;</div><h4>Meaning never rides on color alone</h4><p>Because red-green and other color-vision deficiencies are common, every colored cue is backed by an icon and a written label. Nothing is signalled by color by itself.</p></div>
+      <div class="mini"><div class="num">&#10022;</div><h4>Video with captions &amp; playback control</h4><p>The product video plays in a clean modal with captions and playback-speed controls, so it works whether someone is reading along, deaf or hard of hearing, or wants to slow the explanation down.</p></div>
+      <div class="mini"><div class="num">&#10022;</div><h4>Structure, orientation &amp; keyboard access</h4><p>Semantic headings give a clear order for assistive tech, the navigation highlights the current page and section so people always know where they are, the process visual respects <em>prefers-reduced-motion</em>, and everything is reachable and operable by keyboard.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section band-cream" id="outcome">
+  <div class="wrap prose">
+    <span class="eyebrow">Outcome</span>
+    <h2>What the redesign delivered</h2>
+    <p>The site is live across all five pages, built in code (HTML, CSS, and JavaScript) rather than a page builder. I developed it by pairing my web design and computer science background with AI assistance (Claude), writing and adjusting the markup, styles, and the logic behind the news archive, mobile navigation, and interactive visuals.</p>
+  </div>
+  <div class="wrap" style="margin-top:24px;">
+    <div class="grid-3">
+      <div class="mini"><div class="num">&#10022;</div><h4>Leads with the point</h4><p>Every page opens with the promise and ranks the rest with a real hierarchy, so people find what matters fast.</p></div>
+      <div class="mini"><div class="num">&#10022;</div><h4>Accessible and responsive</h4><p>WCAG-checked contrast, labels alongside color, and layouts that work from desktop to phone.</p></div>
+      <div class="mini"><div class="num">&#10022;</div><h4>Owned in code</h4><p>A custom codebase and reusable design system replace a locked template, so the team can extend the site themselves.</p></div>
+    </div>
+  </div>
+  <div class="wrap prose" style="margin-top:28px;">
+    <div class="callout callout--plum">
+      <div class="lab">The shift, in a sentence</div>
+      <p style="margin:8px 0 0; color:var(--ink);">A site that once looked like a template now leads with the company's actual promise, makes the science legible, works for more people on more devices, and runs on a codebase the team owns end to end.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta">
+      <h2>See it live</h2>
+      <p>The full redesigned site is deployed and in the world.</p>
+      <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+        <a href="https://neoclease.ai" target="_blank" class="btn btn--primary">Visit neoclease.ai &#8599;</a>
+        <a href="index.html#work" class="btn btn--ghost" style="background:rgba(255,255,255,0.18); color:#fff;">All work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">Mia Vassilovski</div>
+    <div class="footer__links">
+      <a href="mailto:vassilovskim@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/mia-vassilovski-3975a42ab" target="_blank">LinkedIn</a>
+      <a href="assets/Mia-Vassilovski-Resume.pdf" target="_blank">Resume</a>
+    </div>
+    <div class="footer__copy">&copy; 2026 Mia Vassilovski</div>
+  </div>
+</footer>
+
+<script>
+  // Scrollspy: highlight the current section in the sticky subnav
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.subnav__links a[href^="#"]'));
+    if (!links.length) return;
+    var panel = document.getElementById('subnavLinks');
+    var toggle = document.querySelector('.subnav__toggle');
+    function closePanel() {
+      if (panel) panel.classList.remove('open');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    }
+    links.forEach(function (a) { a.addEventListener('click', closePanel); });
+    document.addEventListener('click', function (e) {
+      if (panel && panel.classList.contains('open') &&
+          !panel.contains(e.target) && !toggle.contains(e.target)) {
+        closePanel();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closePanel();
+    });
+    var map = {};
+    links.forEach(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      var sec = document.getElementById(id);
+      if (sec) map[id] = a;
+    });
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          links.forEach(function (l) { l.classList.remove('is-active'); });
+          if (map[e.target.id]) map[e.target.id].classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    Object.keys(map).forEach(function (id) { obs.observe(document.getElementById(id)); });
+  })();
+</script>
+
+<script>
+  // Close the mobile nav menu after a link tap, an outside click, or Escape
+  (function () {
+    var menu = document.getElementById('menu');
+    var toggle = document.querySelector('.nav__toggle');
+    if (!menu) return;
+    function close() { menu.classList.remove('open'); }
+    Array.prototype.forEach.call(menu.querySelectorAll('a'), function (a) {
+      a.addEventListener('click', close);
+    });
+    document.addEventListener('click', function (e) {
+      if (menu.classList.contains('open') && !menu.contains(e.target) &&
+          toggle && !toggle.contains(e.target)) { close(); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+</script>
+
+<script>
+  /* Neoclease closed-loop engine, ported verbatim from the live site */
+  (function () {
+    var LOOP = [
+      { t: "Generative design", d: "Our proprietary generative model designs novel editor sequences, sharpened by data every prior cycle produced, so generation gets more precise over time." },
+      { t: "Viability gate", d: "Each design is folded and screened; the call and its structural features are logged as data, and only credible folds move forward to the next step." },
+      { t: "Domain analysis", d: "A proprietary step classifies each editor and maps its functional domains, writing labeled features into the training set before any MD time is spent." },
+      { t: "MD simulation", d: "All-atom molecular dynamics reduces each candidate to a standardized panel of measurements that feed the next step and the growing data tables." },
+      { t: "Structure validation", d: "Equilibrium structures are scored for catalytic geometry, PAM engagement and stability - every score accumulates into comparable, model-ready data." },
+      { t: "Ranking", d: "A proprietary composite tiers the editors; the ranked outcomes become labels tying structure to predicted function, and feed the model." },
+      { t: "Wet-lab to learning", d: "Measured editing joins the dataset and retrains the generative model - high-throughput results make the next design cycle more precise. The loop compounds." }
+    ];
+    var loopIdx = 0, loopTimer = null;
+    function loopRender() {
+      for (var i = 0; i < LOOP.length; i++) {
+        var el = document.getElementById('ln' + i);
+        if (el) el.classList.toggle('on', i === loopIdx);
+      }
+      var K = document.getElementById('hubK'),
+          T = document.getElementById('hubT'),
+          D = document.getElementById('hubD');
+      if (K) {
+        K.textContent = 'Proprietary · Step ' + (loopIdx + 1) + ' of ' + LOOP.length;
+        T.textContent = LOOP[loopIdx].t;
+        D.textContent = LOOP[loopIdx].d;
+      }
+    }
+    function loopAdvance() { loopIdx = (loopIdx + 1) % LOOP.length; loopRender(); }
+    window.loopGo = function (i) { loopIdx = i; loopRender(); };
+    window.loopToggle = function () {
+      var b = document.getElementById('loopPlay');
+      if (loopTimer) {
+        clearInterval(loopTimer); loopTimer = null;
+        if (b) b.textContent = '▶ Play';
+        var h1 = document.getElementById('loopHint'); if (h1) h1.textContent = 'Paused · click any stage';
+      } else {
+        loopTimer = setInterval(loopAdvance, 3400);
+        if (b) b.textContent = '⏸ Pause';
+        var h2 = document.getElementById('loopHint'); if (h2) h2.textContent = 'Auto-playing · click any stage';
+      }
+    };
+    if (document.getElementById('ln0')) {
+      loopRender();
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce) {
+        loopTimer = setInterval(loopAdvance, 3400);
+      } else {
+        var b = document.getElementById('loopPlay'); if (b) b.textContent = '▶ Play';
+        var h = document.getElementById('loopHint'); if (h) h.textContent = 'Click any stage';
+      }
+    }
+  })();
+</script>
+
+</body>
+</html>

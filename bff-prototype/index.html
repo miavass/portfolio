@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BFF — Budget &amp; savings for real life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+<div class="app">
+
+  <!-- ===== Mobile header ===== -->
+  <header class="mobile-header">
+    <div class="mh-inner">
+      <div class="mh-left">
+        <button class="icon-btn" id="menu-btn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+        <a class="brand" href="index.html"><img class="brand-img" src="bff-logo.png" alt="Budget-Friendly Finances"></a>
+      </div>
+      <div class="mh-right">
+        <a class="icon-btn muted" href="profile.html" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></a>
+        <button class="icon-btn avatar" type="button" onclick="openAdd(null)" aria-label="Add transaction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="sheet-overlay" id="sheet-overlay"></div>
+  <aside class="sheet" id="sheet">
+    <div class="sheet-head">
+      <a class="brand" href="index.html"><img class="brand-img" src="bff-logo.png" alt="Budget-Friendly Finances"></a>
+      <button class="icon-btn muted" id="sheet-close" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <nav class="sheet-nav">
+      <a class="nav-link active" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</a>
+      <a class="nav-link" href="history.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> History</a>
+      <a class="nav-link" href="goals.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg> Goals</a>
+      <a class="nav-link" href="coach.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.9L22 18l-2.3.6L19 21l-.7-2.4L16 18l2.3-.6z"/></svg> Coach</a>
+      <a class="nav-link" href="journal.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M12 12.5c-.9-1.9-3.3-1.5-3.3.4 0 1.2 1.6 2.4 3.3 3.3 1.7-.9 3.3-2.1 3.3-3.3 0-1.9-2.4-2.3-3.3-.4z"/></svg> Journal</a>
+      <a class="nav-link" href="profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> Profile</a>
+      <button class="nav-link" type="button" onclick="closeSheet&&closeSheet();openAdd(null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Add transaction</button>
+    </nav>
+  </aside>
+
+  <!-- ===== Desktop sidebar ===== -->
+  <aside class="sidebar">
+    <div class="brand"><a href="index.html" style="display:flex;align-items:center;gap:8px"><img class="brand-img" src="bff-logo.png" alt="Budget-Friendly Finances"></a></div>
+    <nav class="sidebar-nav">
+      <a class="nav-link active" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</a>
+      <a class="nav-link" href="history.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> History</a>
+      <a class="nav-link" href="goals.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg> Goals</a>
+      <a class="nav-link" href="coach.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.9L22 18l-2.3.6L19 21l-.7-2.4L16 18l2.3-.6z"/></svg> Coach</a>
+      <a class="nav-link" href="journal.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M12 12.5c-.9-1.9-3.3-1.5-3.3.4 0 1.2 1.6 2.4 3.3 3.3 1.7-.9 3.3-2.1 3.3-3.3 0-1.9-2.4-2.3-3.3-.4z"/></svg> Journal</a>
+      <button class="nav-link" type="button" onclick="openAdd(null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Add transaction</button>
+    </nav>
+    <div class="sidebar-foot">
+      <a class="nav-profile" href="profile.html"><span class="np-icon np-avatar js-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span class="np-text"><span class="np-name js-username">Profile</span><span class="np-sub">View &amp; settings</span></span></a>
+    </div>
+  </aside>
+
+  <!-- ===== Main ===== -->
+  <main class="main">
+    <div class="container">
+
+      <section class="home-head">
+        <a class="home-avatar page-avatar js-avatar" href="profile.html" aria-label="Open your profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
+        <div>
+          <p class="page-eyebrow" id="h-greet">Hi, Jordan 👋</p>
+          <h1 class="page-title" id="h-chart-heading-top">This week</h1>
+        </div>
+      </section>
+
+      <div class="hero-row">
+        <!-- Balance hero -->
+        <div class="hero">
+          <div class="blob blob1"></div><div class="blob blob2"></div>
+          <div class="hero-inner">
+            <p class="hero-eyebrow">Current balance</p>
+            <div class="hero-top">
+              <div class="acct-toggle" id="h-acct-toggle"></div>
+              <div class="hero-actions">
+                <button class="acct-add" id="h-add-acct" type="button" aria-label="Add a credit card or another bank account" title="Add a credit card or another bank account"><span class="acct-add-plus" aria-hidden="true">+</span> Add</button>
+                <button class="hero-edit" id="h-edit-balance" type="button" aria-label="Edit account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+              </div>
+            </div>
+            <div class="hero-label-row"><p class="hero-label" id="h-balance-label">Checking balance</p></div>
+            <div class="hero-money">
+              <div class="hero-amount-row"><span class="hero-amount" id="h-balance">$84</span><span class="hero-cents" id="h-cents">.20</span></div>
+              <div class="hero-stats">
+                <div class="hero-stat"><div class="hs-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg> In this week</div><p class="hs-val" id="h-in">$210</p></div>
+                <div class="hero-stat"><div class="hs-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7v10H7"/></svg> Out this week</div><p class="hs-val" id="h-out">$126</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Right column beside the balance: heads-up warning (when relevant)
+             and the weekly tip. Stacks under the hero on smaller screens. -->
+        <div class="home-right">
+          <!-- Heads up -->
+          <div class="warn-card">
+            <div>
+              <div class="warn-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg><p>Heads up</p></div>
+              <h3 class="warn-title" id="h-warn-title">Food budget at 80%</h3>
+              <p class="warn-sub" id="h-warn-sub">$122 / $150 · 4 days left in the week</p>
+            </div>
+            <a class="warn-btn" href="history.html">Review food spending</a>
+          </div>
+
+          <!-- Weekly personalized tip (computed from your own spending) -->
+          <section class="tip-card" id="h-tip" style="display:none">
+            <span class="tip-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1h6c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2Z"/></svg></span>
+            <div>
+              <p class="tip-title">Tip of the week!</p>
+              <p class="tip-body" id="h-tip-body"></p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="mt-5 space-y">
+        <section class="card">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px">
+            <p class="card-label">Budget goals</p><a class="link-inline" href="goals.html">Manage</a>
+          </div>
+          <div class="space-y" id="h-budgets"></div>
+        </section>
+
+        <section class="card">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px">
+            <p class="card-label">Savings goals</p><a class="link-inline" href="goals.html">Manage</a>
+          </div>
+          <div class="space-y" id="h-savings"></div>
+        </section>
+      </div>
+
+      <div class="mt-5 grid grid-3">
+        <!-- Recent -->
+        <section class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <h2 class="card-title">Recent</h2>
+            <a class="link-inline" href="history.html">See all</a>
+          </div>
+          <ul class="list" id="h-recent"></ul>
+        </section>
+
+        <!-- Quick add -->
+        <section class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <h2 class="card-title">Quick add</h2><span class="badge soft">Log spend</span>
+          </div>
+          <p class="tile-sub" style="margin-top:4px">What was this?</p>
+          <div class="cat-grid" id="h-catgrid"></div>
+          <button class="btn btn-primary btn-block btn-lg" style="margin-top:24px" onclick="openAdd(null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Add transaction</button>
+        </section>
+
+        <!-- History chart -->
+        <section class="card hist-card">
+          <div class="hist-head" style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px">
+            <div>
+              <a class="history-link" href="history.html">History <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+              <h2 class="card-title" id="h-chart-heading" style="margin-top:4px">This week</h2>
+            </div>
+            <div class="seg" id="h-period">
+              <button data-p="Day">Day</button><button class="active" data-p="Week">Week</button><button data-p="Month">Month</button><button data-p="Year">Year</button>
+            </div>
+          </div>
+          <div class="chart" id="h-chart"></div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- ===== Account editor dialog (home only) ===== -->
+<div class="overlay" id="account-dialog">
+  <div class="dialog">
+    <h3 id="acc-title">Edit account</h3>
+    <p class="d-desc" id="acc-desc">Update this account, move money, or remove it.</p>
+    <div class="dialog-body">
+      <label class="field"><span class="lbl">Account name</span><input class="input" id="acc-name" placeholder="Checking"></label>
+      <div class="two-col">
+        <label class="field"><span class="lbl">Type</span><select class="input" id="acc-type"><option value="checking">Checking</option><option value="savings">Savings</option><option value="credit">Credit card</option></select></label>
+        <label class="field"><span class="lbl" id="acc-bal-lbl">Current balance ($)</span><input class="input" id="acc-bal" type="number" inputmode="decimal" placeholder="0"></label>
+      </div>
+      <label class="field" id="acc-bal-date-field"><span class="lbl">Balance as of</span><input class="input" id="acc-bal-date" type="date"></label>
+      <p class="field-hint" id="acc-bal-hint">Only transactions dated after this move your balance, so importing older statements won't throw it off.</p>
+      <div class="field"><span class="lbl">Color</span><div class="swatch-row" id="acc-swatches"></div><p class="field-hint">Used to tag this account on the History filter and its transactions.</p></div>
+      <div class="acct-transfer" id="acc-transfer">
+        <p class="acct-transfer-head">Transfer money</p>
+        <div class="two-col">
+          <label class="field"><span class="lbl">To account</span><select class="input" id="acc-xfer-to"></select></label>
+          <label class="field"><span class="lbl">Amount ($)</span><input class="input" id="acc-xfer-amt" type="number" inputmode="decimal" placeholder="0"></label>
+        </div>
+        <button class="btn btn-outline btn-block" id="acc-xfer-btn" type="button">Transfer</button>
+      </div>
+    </div>
+    <div class="dialog-foot dialog-foot-split">
+      <button class="btn btn-ghost-danger" id="acc-delete" type="button">Delete</button>
+      <div class="foot-actions">
+        <button class="btn btn-outline" id="acc-cancel">Cancel</button>
+        <button class="btn btn-primary" id="acc-save">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Add transaction dialog (shared) ===== -->
+<div class="overlay" id="add-dialog">
+  <div class="dialog">
+    <h3>Add transaction</h3>
+    <p class="d-desc">Log a spend or income to keep your week accurate.</p>
+    <div class="dialog-body">
+      <label class="field"><span class="lbl">Where</span><input class="input" id="add-where" placeholder="Trader Joe's"></label>
+      <div class="two-col">
+        <label class="field"><span class="lbl">Amount ($)</span><input class="input" id="add-amount" type="number" inputmode="decimal" placeholder="0"></label>
+        <label class="field"><span class="lbl">Category</span><select class="input" id="add-category"></select></label>
+      </div>
+      <label class="field"><span class="lbl">Date</span><input class="input" id="add-date" type="date"></label>
+      <label class="field"><span class="lbl">Account</span><select class="input" id="add-account"></select></label>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-outline" id="add-cancel">Cancel</button>
+      <button class="btn btn-primary" id="add-save" disabled>Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="import.js"></script>
+</body>
+</html>

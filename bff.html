@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BFF — Budget-Friendly Finances: Case Study · Mia Vassilovski</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="A UX case study: designing BFF, a judgment-free budgeting app for college students, now live on the Apple App Store. Research, usability testing, hi-fi prototype, shipped iOS app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__brand">Mia Vassilovski</a>
+    <button class="nav__toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <nav class="nav__links" id="menu">
+      <a href="index.html">Home</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="assets/Mia-Vassilovski-Resume.pdf" target="_blank">Resume</a>
+      <a href="index.html#contact" class="nav__cta">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<!-- IN-PAGE SECTION NAV -->
+<div class="subnav">
+  <div class="subnav__inner">
+    <a href="index.html#work" class="subnav__back">&larr; Back to work</a>
+    <button class="subnav__toggle" aria-expanded="false" aria-controls="subnavLinks" onclick="var o=this.getAttribute('aria-expanded')==='true'; this.setAttribute('aria-expanded', o?'false':'true'); document.getElementById('subnavLinks').classList.toggle('open')">On this page <span class="chev">&#9662;</span></button>
+    <div class="subnav__links" id="subnavLinks">
+      <a href="#top">BFF: Budget-Friendly Finances</a>
+      <a href="#overview">Overview</a>
+      <a href="#research">Research</a>
+      <a href="#design">Design</a>
+      <a href="#testing">Testing</a>
+      <a href="#final-screens">Final screens</a>
+      <a href="#responsive">Responsive design</a>
+      <a href="#accessibility">Accessibility considerations</a>
+      <a href="#next-steps">Making the app real</a>
+      <a href="#artifacts">Explore the work</a>
+      <a href="#live-app">The live app</a>
+      <a href="https://apps.apple.com/app/bff-budget-friendly-finances/id6806434971" target="_blank" rel="noopener" class="subnav__cta">Get it on the App Store &#8599;</a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="cs-hero" id="top">
+  <div class="wrap prose">
+    <span class="eyebrow">Google UX Design Certificate · Portfolio Project</span>
+    <h1>BFF: Budget-Friendly Finances</h1>
+    <p style="margin:12px 0 0; font-size:1.05rem; font-weight:700; color:var(--plum); letter-spacing:0.01em;">Now live on the App Store</p>
+    <p class="lead" style="margin-top:16px;">A judgment-free mobile app and responsive webpage that helps students and young adults track spending, set savings and budget goals, and build healthier money habits, without the overwhelm that comes with most existing tools.</p>
+    <p style="margin-top:18px;"><a href="https://apps.apple.com/app/bff-budget-friendly-finances/id6806434971" target="_blank" rel="noopener" class="btn btn--primary" style="background:var(--plum); color:#fff;">Download on the App Store &#8599;</a> <a href="#overview" class="btn btn--ghost" style="margin-left:6px;">or read the case study &#8595;</a></p>
+  </div>
+  <div class="wrap" style="margin-top:36px;">
+    <div class="cs-hero__meta">
+      <div><div class="k">My role</div><div class="v">Lead UX Designer &amp; Researcher</div></div>
+      <div><div class="k">Type</div><div class="v">Google UX Design Certificate: Portfolio Project</div></div>
+      <div><div class="k">Deliverables</div><div class="v">Mobile app + responsive web</div></div>
+      <div><div class="k">Focus</div><div class="v">Approachable, judgment-free budgeting</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HERO BANNER -->
+<section class="section--tight">
+  <div class="wrap">
+    <div class="cs-banner thumb--teal" style="padding:30px;">
+      <img src="assets/bff-home.png" alt="BFF app home screen" style="max-height:520px; width:auto;">
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="section" id="overview">
+  <div class="wrap prose">
+    <span class="eyebrow">Overview</span>
+    <h2>The product</h2>
+    <p>BFF (Budget-Friendly Finances) is a budgeting app designed for young adults and students ages 18–24. It helps users track spending by category, set savings goals, create spending budgets, and reflect on their financial habits all in one place. A built-in Coach and Journal help students build healthier money habits that are sustainable for their future.</p>
+
+    <h3>The problem</h3>
+    <p>Students and young adults lack a simple, judgment-free tool to track spending and set financial goals. Existing apps feel too complex and overwhelming, requiring too much setup before showing any value. This leads to financial avoidance and anxiety.</p>
+
+    <h3>The goal</h3>
+    <p>Design a mobile app and responsive webpage that feels approachable to users, letting them track spending, set savings and budget goals, and build better habits, without overwhelming them with complexity.</p>
+
+    <div class="callout callout--plum">
+      <div class="lab">My role &amp; responsibilities</div>
+      <p class="muted" style="margin:0;">As Lead UX Designer &amp; Researcher, I carried out the full UX design process: user research (surveys, interviews, usability testing), personas and journey maps, paper and digital wireframes, hi-fi mockups and interactive prototypes in Figma, and design iteration based on usability findings, before building the final designs myself with Claude Code and launching BFF as an iOS app on the App Store, alongside a responsive web version.</p>
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-top:40px;">
+    <div class="stats">
+      <div class="stat"><div class="n">5+</div><div class="l">Rounds of usability testing</div></div>
+      <div class="stat"><div class="n">5+</div><div class="l">Research participants</div></div>
+      <div class="stat"><div class="n">20+</div><div class="l">Screens designed</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">Major design iterations</div></div>
+    </div>
+  </div>
+
+  <div class="wrap prose" style="margin-top:34px;">
+    <div class="callout callout--teal">
+      <div class="lab">Prefer the reasoning?</div>
+      <p style="margin:0; color:var(--ink);">If you'd rather skip ahead to the thinking behind the product, I've written up the twelve key product and interaction decisions, each with the why and the user benefit. <a href="design-decisions.html" style="color:var(--teal-dk); font-weight:600;">Read the design decisions &amp; rationale &#8594;</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="section band-cream" id="research">
+  <div class="wrap prose">
+    <span class="eyebrow">01 · Understanding the user</span>
+    <h2>Research &amp; discovery</h2>
+    <p>I conducted interviews and surveys with young adults ages 18–24 to understand how they manage money, what tools they use, and what frustrates them. Most participants admitted to avoiding budgeting altogether because existing apps felt too detailed or complex for their relatively simple financial situations.</p>
+
+    <div class="callout callout--teal">
+      <div class="lab">Key shift in understanding</div>
+      <p style="margin:0 0 6px; color:var(--ink);"><strong>Initial assumption:</strong> students want detailed analytics and dashboards.</p>
+      <p style="margin:0; color:var(--ink);"><strong>Reality:</strong> most just want to know <em>"how much can I spend today?"</em>, without complex setup or an ongoing tracking burden.</p>
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-top:36px;">
+    <div class="stats stats--3">
+      <div class="stat"><div class="n">78%</div><div class="l">Don't regularly track spending</div></div>
+      <div class="stat"><div class="n">63%</div><div class="l">Feel stressed about money monthly</div></div>
+      <div class="stat"><div class="n">5</div><div class="l">Participants interviewed, ages 18–24</div></div>
+    </div>
+  </div>
+
+  <div class="wrap prose" style="margin-top:48px;">
+    <h3 style="text-align:center;">Four pain points that shaped the design</h3>
+  </div>
+  <div class="wrap" style="margin-top:20px;">
+    <div class="grid-2">
+      <div class="mini"><div class="num">1</div><h4>Lack of awareness</h4><p>Students don't know where their money is going. Without a simple weekly view, overspending goes unnoticed until it's too late.</p></div>
+      <div class="mini"><div class="num">2</div><h4>App complexity</h4><p>Existing apps require too much setup, linking accounts, creating categories, before showing any value at all.</p></div>
+      <div class="mini"><div class="num">3</div><h4>No goal tracking</h4><p>Students saving for trips, textbooks, or emergencies have no easy way to track progress alongside everyday spending.</p></div>
+      <div class="mini"><div class="num">4</div><h4>Emotional avoidance</h4><p>Financial stress leads to avoidance. Students want a non-judgmental space to reflect, not a dashboard highlighting failures.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONA -->
+<section class="section">
+  <div class="wrap prose">
+    <span class="eyebrow">Persona</span>
+    <h2>Meet Jordan</h2>
+  </div>
+  <div class="wrap" style="margin-top:24px;">
+    <div style="background:var(--plum-lt); border-radius:var(--radius-lg); padding:38px; display:grid; grid-template-columns:auto 1fr; gap:32px; align-items:start;">
+      <div style="text-align:center;">
+        <div style="width:96px; height:96px; border-radius:50%; background:var(--plum); color:#fff; display:flex; align-items:center; justify-content:center; font-size:2rem; font-weight:600; margin:0 auto 14px;">JM</div>
+        <div style="font-weight:600; font-size:1.1rem;">Jordan Mitchell</div>
+        <div style="font-size:0.88rem; color:var(--ink-soft);">Age 21 · Junior<br>Part-time barista</div>
+      </div>
+      <div>
+        <blockquote style="margin-top:0; border-color:var(--plum);">"I know I should budget, but every app I try feels like more work than it's worth."</blockquote>
+        <div class="grid-2" style="margin-top:20px;">
+          <div>
+            <div style="font-size:0.8rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--teal-dk); margin-bottom:10px;">Goals</div>
+            <ul style="color:var(--ink-soft); font-size:0.94rem; padding-left:18px; line-height:1.8;">
+              <li>Save $500 for a spring break trip</li>
+              <li>Build a small emergency fund</li>
+              <li>Stop overspending on food</li>
+              <li>Feel less financially stressed day-to-day</li>
+            </ul>
+          </div>
+          <div>
+            <div style="font-size:0.8rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--rose-dk); margin-bottom:10px;">Frustrations</div>
+            <ul style="color:var(--ink-soft); font-size:0.94rem; padding-left:18px; line-height:1.8;">
+              <li>Doesn't know where money goes each week</li>
+              <li>Finds existing apps overwhelming</li>
+              <li>Forgets to log transactions manually</li>
+              <li>Feels embarrassed about spending habits</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WIREFRAMES -->
+<section class="section band-rose" id="design">
+  <div class="wrap prose">
+    <span class="eyebrow">02 · Starting the design</span>
+    <h2>From paper to low-fidelity wireframes</h2>
+    <p>I started with hand-sketched paper prototypes to explore the core "how much can I spend today?" mental model quickly and cheaply, six screens sharing one bottom navigation. Once the flow felt right on paper, I translated it into a low-fidelity digital wireframe prototype in Figma: intentionally grayscale and low-commitment, but interactive enough to put in front of real users for the first round of usability testing.</p>
+
+    <div class="callout callout--plum">
+      <div class="lab">Behind the design</div>
+      <p style="margin:0;">Many choices here were deliberate, a weekly view over monthly, plain-language categories, keeping logging one tap away. <a href="design-decisions.html" style="color:var(--plum-dk); font-weight:600;">Read the full design decisions &amp; rationale &#8594;</a></p>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:36px;">
+    <div class="gallery">
+      <div class="screen"><img src="assets/bff-lofi-home.png" alt="Lo-fi wireframe of the BFF home screen"><div class="cap">Home, "Safe to spend" balance, weekly in/out, and savings progress</div></div>
+      <div class="screen"><img src="assets/bff-lofi-goals.png" alt="Lo-fi wireframe of the BFF goals screen"><div class="cap">Goals, savings goals with separate add/withdraw actions (pre-redesign)</div></div>
+      <div class="screen"><img src="assets/bff-lofi-coach.png" alt="Lo-fi wireframe of the BFF coach screen"><div class="cap">Coach, an early layout for AI guidance</div></div>
+      <div class="screen"><img src="assets/bff-lofi-journal.png" alt="Lo-fi wireframe of the BFF journal screen"><div class="cap">Journal, a space to reflect on spending</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- USABILITY -->
+<section class="section" id="testing">
+  <div class="wrap prose">
+    <span class="eyebrow">03 · Testing with real users</span>
+    <h2>Usability studies</h2>
+    <p>I ran three rounds of moderated usability studies with college-age participants. Round 1 tested a low-fidelity prototype; Round 2 tested the high-fidelity mockup; Round 3 tested the high-fidelity prototype.</p>
+    <p style="margin-top:14px;">These three rounds are the ones that most shaped the design, but testing didn't stop there. Usability testing is an ongoing process that doesn't end at launch, I've continued running rounds through the working prototype and into the live product.</p>
+  </div>
+  <div class="wrap" style="margin-top:28px;">
+    <div class="grid-2">
+      <div class="mini">
+        <div style="font-size:0.8rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--rose-dk); margin-bottom:12px;">Round 1 findings, low-fidelity wireframes</div>
+        <ul style="color:var(--ink-soft); font-size:0.94rem; padding-left:18px; line-height:1.85;">
+          <li>"Goals" was read as savings-only, users expected it to include budgets</li>
+          <li>"Safe to spend" was confusing, users unsure if it was their bank balance</li>
+          <!-- <li>Uncategorized "? Unknown" transactions caused hesitation</li> -->
+          <li>Users weren't sure what "Coach" actually was, prompting the explainer box later added to the Coach page</li>
+        </ul>
+      </div>
+      <div class="mini">
+        <div style="font-size:0.8rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--rose-dk); margin-bottom:12px;">Round 2 &amp; 3 findings, mockup</div>
+        <ul style="color:var(--ink-soft); font-size:0.94rem; padding-left:18px; line-height:1.85;">
+          <li>Orange/yellow on Tips &amp; Coach felt like a warning or error</li>
+          <li>Separate Add/Withdraw buttons on goal cards felt cluttered</li>
+          <li>Users wanted budgets and savings progress together on the homepage</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ITERATIONS -->
+<section class="section band-cream">
+  <div class="wrap prose">
+    <span class="eyebrow">04 · Refining the design</span>
+    <h2>What testing changed</h2>
+
+    <h3>Change 1, Redesigning the Goals page</h3>
+    <p class="muted">One participant, Kate (23), said "Goals" felt like it was only for savings, she expected to find her food budget there too.</p>
+    <div class="ba">
+      <div class="before"><div class="lab">Before</div><p>A single list of savings goals with separate "Add money" and "Withdraw" buttons on every card, cluttered, and no place for budgets.</p></div>
+      <div class="after"><div class="lab">After</div><p>Split into clear <strong>Savings</strong> and <strong>Budgets</strong> sections, plus a "What's your goal?" type-picker when creating anything new.</p></div>
+    </div>
+
+    <h3>Change 2, Color &amp; tone on Tips and Coach</h3>
+    <p class="muted">Another participant, Marina (21), noted the orange/yellow "Tip" on the homepage and the "Welcome to Coach" on the coach page felt like a warning, not a helpful info card.</p>
+    <div class="ba">
+      <div class="before"><div class="lab">Before</div><p>Warm orange/yellow info cards read as alerts, making users hesitant about a feature meant to feel supportive.</p></div>
+      <div class="after"><div class="lab">After</div><p>Switched to soft purple to signal "informational," shifting perception from <em>"something is wrong"</em> to <em>"this is helpful."</em></p></div>
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-top:12px;">
+    <div class="ba-compare" style="display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:stretch;">
+      <div style="display:flex; flex-direction:column;">
+        <div style="font-size:0.8rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--amber-dk); margin-bottom:6px;">Before</div>
+        <p style="margin:0 0 14px; font-size:0.95rem; color:var(--ink);">Orange "Tip" and "Welcome to Coach!" boxes read as warnings.</p>
+        <div class="gallery" style="grid-template-columns:1fr 1fr; margin-top:auto;">
+          <div class="screen"><img src="assets/bff-home-before-v2.png" alt="Before: BFF home screen with an orange Tip card"></div>
+          <div class="screen"><img src="assets/bff-coach-before-v2.png" alt="Before: BFF Coach screen with an orange welcome box"></div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        <div style="font-size:0.8rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--plum); margin-bottom:6px;">After</div>
+        <p style="margin:0 0 14px; font-size:0.95rem; color:var(--ink);">Switching the "Tip" and "Welcome to Coach!" boxes to soft purple makes them feel calmer and friendlier, reading as helpful rather than a warning.</p>
+        <div class="gallery" style="grid-template-columns:1fr 1fr; margin-top:auto;">
+          <div class="screen"><img src="assets/bff-home-after-v2.png" alt="After: BFF home screen with a soft-purple info card"></div>
+          <div class="screen"><img src="assets/bff-coach.png" alt="After: BFF Coach screen with a soft-purple explainer"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap prose" style="margin-top:34px;">
+    <div class="callout">
+      <div class="lab">What I learned</div>
+      <p style="margin:0; color:var(--ink);">Color carries meaning beyond aesthetics...</p>
+    </div>
+
+    <div style="background:#F3F0FA; border-left:4px solid #9B8EC4; border-radius:var(--radius); padding:22px 26px; margin:26px 0;">
+      <div class="lab" style="font-size:0.78rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#5B4E8C; margin-bottom:6px;">The shift</div>
+      <p style="margin:0; color:var(--ink);">A small shift from orange to purple meaningfully increased user confidence. See? Much more calming! This is where the psychology comes in.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL SCREENS -->
+<section class="section" id="final-screens">
+  <div class="wrap prose">
+    <span class="eyebrow">The outcome</span>
+    <h2>Final high-fidelity screens</h2>
+    <p>The polished prototype, post-usability revisions, an approachable home dashboard, unified Goals page, a friendlier Coach, and a reflective Journal.</p>
+    <p style="margin-top:18px;"><a href="https://www.figma.com/proto/KxU8X56ZRXo6KKrNbLRDDP/Google-UX-Portfolio-Project-Wireframes?node-id=110-565&viewport=-144%2C-16%2C0.28&t=8XfuH8YjiaNvcO2W-9&scaling=scale-down&content-scaling=fixed&starting-point-node-id=110%3A565&show-proto-sidebar=1&page-id=46%3A263" target="_blank" class="btn btn--outline">Try the interactive prototype in Figma <span>&#8599;</span></a></p>
+  </div>
+  <div class="wrap" style="margin-top:36px;">
+    <div class="gallery" style="grid-template-columns:repeat(4,1fr);">
+      <div class="screen"><img src="assets/bff-home.png" alt="BFF home screen"><div class="cap">Home, "Safe to spend" renamed to "Current balance" for clarity, budgets &amp; savings together</div></div>
+      <div class="screen"><img src="assets/bff-goals.png" alt="BFF goals screen"><div class="cap">Goals, split into Savings and Budgets sections</div></div>
+      <div class="screen"><img src="assets/bff-coach.png" alt="BFF coach screen"><div class="cap">Coach, judgment-free guidance</div></div>
+      <div class="screen"><img src="assets/bff-journal.png" alt="BFF journal screen"><div class="cap">Journal, a space to reflect on spending habits</div></div>
+    </div>
+    <div class="gallery" style="grid-template-columns:repeat(3,1fr); max-width:75%; margin:24px auto 0;">
+      <div class="screen"><img src="assets/bff-history-framed.png" alt="BFF transaction history screen"><div class="cap">History, spending grouped by day, week, or month, with uncategorized purchases flagged by a "Tap to sort" nudge</div></div>
+      <div class="screen"><img src="assets/bff-add-transaction.png" alt="BFF add transaction screen"><div class="cap">Add transaction, fast entry with large category tiles to keep logging quick and low-effort</div></div>
+      <div class="screen"><img src="assets/bff-profile.png" alt="BFF profile screen"><div class="cap">Profile, account, linked bank, and privacy settings gathered in one place</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESPONSIVE -->
+<section class="section band-teal" id="responsive">
+  <div class="wrap prose">
+    <span class="eyebrow">Responsive design</span>
+    <h2>Scaling from mobile to web</h2>
+    <p>I adapted the core experience into a responsive web layout, reflowing the mobile navigation into a persistent sidebar and expanding the dashboard cards to make use of wider screens, while keeping the same information hierarchy and structure across breakpoints.</p>
+    <p style="margin-top:14px;">Building the responsive layout was also the turning point where I realized I wanted BFF to exist as a real product, not just a Figma prototype, but something people could actually use from the start.</p>
+    <p style="margin-top:18px;"><a href="https://www.figma.com/proto/mIZVl73mrkKj1hahjtk1ds/Google-UX-Portfolio-Project----Responsive-Webpage?node-id=1-2&p=f&viewport=46%2C332%2C0.19&t=eyAWngqahVLZIiJs-1&scaling=contain&content-scaling=fixed&starting-point-node-id=1%3A2&page-id=0%3A1" target="_blank" class="btn btn--outline">View the responsive prototype in Figma <span>&#8599;</span></a></p>
+  </div>
+  <div class="wrap" style="margin-top:28px;">
+    <div class="figure">
+      <img src="assets/bff-web-wireframe.png" alt="Low-fidelity wireframe of the BFF dashboard as a responsive web layout with a persistent sidebar" style="background:#fff; padding:20px;">
+      <div class="cap">Low-fidelity wireframe of the web layout, mobile nav reflowed into a persistent sidebar with the dashboard cards expanded across the wider canvas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESSIBILITY -->
+<section class="section" id="accessibility">
+  <div class="wrap prose">
+    <span class="eyebrow">Inclusive by design</span>
+    <h2>Accessibility considerations</h2>
+  </div>
+  <div class="wrap" style="margin-top:24px;">
+    <div class="grid-3">
+      <div class="mini"><div class="num">A</div><h4>Color contrast</h4><p>Text uses high-contrast dark on light backgrounds; the primary teal is tested against WCAG AA, and white-on-teal passes AA for the large text sizes used.</p></div>
+      <div class="mini"><div class="num">B</div><h4>Never color-only</h4><p>Budget warnings pair color with descriptive text ("80% used, 4 days left") so colorblind users aren't excluded from critical information.</p></div>
+      <div class="mini"><div class="num">C</div><h4>Clear labels</h4><p>Every icon is paired with a text label, and a "?" tooltip on "safe to spend" explains it in-context, no prior financial knowledge assumed.</p></div>
+    </div>
+  </div>
+  <div class="wrap prose" style="margin-top:24px;">
+    <div class="callout callout--teal">
+      <div class="lab">Put the user in control</div>
+      <p style="margin:0; color:var(--ink);">Beyond baseline compliance, a dedicated Accessibility panel under Profile lets people tailor the app to their needs: <strong>Larger text</strong> bumps the base size to 18px, <strong>High contrast</strong> strengthens borders and text, <strong>Reduce motion</strong> minimizes animations, and <strong>Dark mode</strong> eases eye strain at night. Building for accessibility helps everyone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TAKEAWAYS -->
+<section class="section band-cream" id="next-steps">
+  <div class="wrap prose">
+    <span class="eyebrow">05 · Building it</span>
+    <h2>From Figma to the App Store</h2>
+    <p>Once the design was validated, I built BFF myself, using Claude Code as my development partner. I drew on my programming background to direct the build, review and adjust the code, and debug along the way, taking the high-fidelity prototype to an iOS app on the App Store and a responsive web version. Because I was both designer and builder, every change from usability testing made it into the shipped product instead of getting lost in a handoff.</p>
+  </div>
+</section>
+
+<!-- ARTIFACTS -->
+<section class="section" id="artifacts">
+  <div class="wrap prose">
+    <span class="eyebrow">Explore the work</span>
+    <h2>Project artifacts</h2>
+    <p>The full set of Figma prototypes, from low-fidelity wireframes to the final high-fidelity mobile app prototype, and the responsive web adaptation:</p>
+    <div style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">
+      <a href="https://www.figma.com/proto/KxU8X56ZRXo6KKrNbLRDDP/Google-UX-Portfolio-Project-Wireframes?node-id=110-565&viewport=-144%2C-16%2C0.28&t=8XfuH8YjiaNvcO2W-9&scaling=scale-down&content-scaling=fixed&starting-point-node-id=110%3A565&show-proto-sidebar=1&page-id=46%3A263" target="_blank" class="btn btn--outline" style="justify-content:space-between; width:100%;">High-fidelity mobile app prototype <span>&#8599;</span></a>
+      <a href="https://www.figma.com/proto/KxU8X56ZRXo6KKrNbLRDDP/Google-UX-Portfolio-Project----Mobile-App?node-id=4-5&p=f&viewport=282%2C396%2C0.15&t=ZYXiwlAc3O6497hE-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=4%3A5&page-id=0%3A1" target="_blank" class="btn btn--outline" style="justify-content:space-between; width:100%;">Low-fidelity mobile wireframe prototype <span>&#8599;</span></a>
+      <a href="https://www.figma.com/proto/mIZVl73mrkKj1hahjtk1ds/Google-UX-Portfolio-Project----Responsive-Webpage?node-id=1-2&p=f&viewport=46%2C332%2C0.19&t=eyAWngqahVLZIiJs-1&scaling=contain&content-scaling=fixed&starting-point-node-id=1%3A2&page-id=0%3A1" target="_blank" class="btn btn--outline" style="justify-content:space-between; width:100%;">Responsive webpage low-fidelity prototype <span>&#8599;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE BUILD CTA -->
+<section class="section" id="live-app">
+  <div class="wrap">
+    <div class="cta" style="background:var(--plum);">
+      <h2>BFF is live on the App Store!</h2>
+      <p style="color:var(--plum-lt);">Beyond the mockups, I built and shipped a fully functional version of BFF, with accounts, transaction logging, budgets, goals, and a journal. It is now a real, downloadable iOS app. You can also try the responsive web version or explore the original Figma prototype.</p>
+      <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+        <a href="https://apps.apple.com/app/bff-budget-friendly-finances/id6806434971" target="_blank" rel="noopener" class="btn btn--primary" style="background:#fff; color:var(--plum-dk);">Download on the App Store &#8599;</a>
+        <a href="https://bff-web.netlify.app/" target="_blank" rel="noopener" class="btn btn--primary" style="background:#fff; color:var(--plum-dk);">Try the web version &#8599;</a>
+        <a href="bff-prototype/index.html" target="_blank" rel="noopener" class="btn btn--primary" style="background:#fff; color:var(--plum-dk);">View the prototype &#8599;</a>
+      </div>
+      <div style="margin-top:16px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <a href="design-decisions.html" class="btn btn--ghost" style="background:rgba(255,255,255,0.18); color:#fff;">Read the design decisions &#8594;</a>
+        <a href="index.html#work" class="btn btn--ghost" style="background:rgba(255,255,255,0.18); color:#fff;">Back to all work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">Mia Vassilovski</div>
+    <div class="footer__links">
+      <a href="mailto:vassilovskim@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/mia-vassilovski-3975a42ab" target="_blank">LinkedIn</a>
+      <a href="assets/Mia-Vassilovski-Resume.pdf" target="_blank">Resume</a>
+    </div>
+    <div class="footer__copy">&copy; 2026 Mia Vassilovski</div>
+  </div>
+</footer>
+
+<script>
+  // Scrollspy: highlight the current section in the sticky subnav
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.subnav__links a[href^="#"]'));
+    if (!links.length) return;
+    // Close the mobile "On this page" dropdown after a section is chosen
+    var panel = document.getElementById('subnavLinks');
+    var toggle = document.querySelector('.subnav__toggle');
+    function closePanel() {
+      if (panel) panel.classList.remove('open');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    }
+    links.forEach(function (a) { a.addEventListener('click', closePanel); });
+    // Close when clicking anywhere outside the dropdown
+    document.addEventListener('click', function (e) {
+      if (panel && panel.classList.contains('open') &&
+          !panel.contains(e.target) && !toggle.contains(e.target)) {
+        closePanel();
+      }
+    });
+    // Close on Escape
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closePanel();
+    });
+    var map = {};
+    links.forEach(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      var sec = document.getElementById(id);
+      if (sec) map[id] = a;
+    });
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          links.forEach(function (l) { l.classList.remove('is-active'); });
+          if (map[e.target.id]) map[e.target.id].classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    Object.keys(map).forEach(function (id) { obs.observe(document.getElementById(id)); });
+  })();
+</script>
+
+<script>
+  // Close the mobile nav menu after a link tap, an outside click, or Escape
+  (function () {
+    var menu = document.getElementById('menu');
+    var toggle = document.querySelector('.nav__toggle');
+    if (!menu) return;
+    function close() { menu.classList.remove('open'); }
+    Array.prototype.forEach.call(menu.querySelectorAll('a'), function (a) {
+      a.addEventListener('click', close);
+    });
+    document.addEventListener('click', function (e) {
+      if (menu.classList.contains('open') && !menu.contains(e.target) &&
+          toggle && !toggle.contains(e.target)) { close(); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+</script>
+
+</body>
+</html>

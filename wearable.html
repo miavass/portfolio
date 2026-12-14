@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Health-Tracker Wearable — Case Study · Mia Vassilovski</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="A group interface-design project: a holistic health-tracking wearable, from research and paper prototyping to a tested Figma prototype.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__brand">Mia Vassilovski</a>
+    <button class="nav__toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <nav class="nav__links" id="menu">
+      <a href="index.html">Home</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="assets/Mia-Vassilovski-Resume.pdf" target="_blank">Resume</a>
+      <a href="index.html#contact" class="nav__cta">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<!-- IN-PAGE SECTION NAV -->
+<div class="subnav">
+  <div class="subnav__inner">
+    <a href="index.html#work" class="subnav__back">&larr; Back to work</a>
+    <button class="subnav__toggle" aria-expanded="false" aria-controls="subnavLinks" onclick="var o=this.getAttribute('aria-expanded')==='true'; this.setAttribute('aria-expanded', o?'false':'true'); document.getElementById('subnavLinks').classList.toggle('open')">On this page <span class="chev">&#9662;</span></button>
+    <div class="subnav__links" id="subnavLinks">
+      <a href="#overview">Overview</a>
+      <a href="#testing">Usability findings</a>
+      <a href="#process">Process highlights</a>
+      <a href="#artifacts">Project artifacts</a>
+    </div>
+  </div>
+</div>
+
+<section class="cs-hero" style="padding-bottom: 104px;">
+  <div class="wrap prose">
+    <span class="eyebrow">Computer Interface Design · Constrained Design Project</span>
+    <h1>A holistic health-tracking wearable</h1>
+    <p class="lead">A wearable device that gives users one clear overview of their health and offers tailored guidance, whether they're focused on sleep, mood, or heart rate.</p>
+  </div>
+  <div class="wrap" style="margin-top:36px;">
+    <div class="cs-hero__meta">
+      <div><div class="k">My role</div><div class="v">UX Researcher &amp; Designer</div></div>
+      <div><div class="k">Type</div><div class="v">Computer Interface Design: Constrained Design group project</div></div>
+      <div><div class="k">Deliverables</div><div class="v">Paper prototype, persona sheets, competitive audit, UX research &amp; usability tests, high-fidelity prototype</div></div>
+      <div><div class="k">Focus</div><div class="v">Holistic health tracking</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- <section class="section--tight">
+  <div class="wrap">
+    <div class="cs-banner thumb--plum" style="min-height:280px;">
+      <div style="text-align:center; padding:40px;">
+        <svg width="88" height="88" viewBox="0 0 24 24" fill="none" stroke="#4B449E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="12" height="10" rx="3"/><path d="M9 7l.5-3h5l.5 3M9 17l.5 3h5l.5-3"/><path d="M12 10.5v2l1.4 1"/></svg>
+        <p style="color:var(--plum-dk); font-weight:500; margin-top:12px;">Wearable health device, interactive Figma prototype</p>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+<section class="section band-cream" id="overview">
+  <div class="wrap prose">
+    <span class="eyebrow">Overview</span>
+    <h2>The brief</h2>
+    <p>Working with a team of five, I helped design a wearable health device under a constrained-design brief. We moved through the full process, research and paper prototyping, wireframes, visual design, and usability testing, to reach a final interactive prototype.</p>
+    <div class="callout callout--plum">
+      <div class="lab">My contribution</div>
+      <p style="margin:0; color:var(--ink);">Competitive analysis, user research, paper prototyping, wireframing, visual design, and moderated usability testing, collaborating with Zoe Wang, Sam Chan, Varun Nair, and Prini Shetty.</p>
+    </div>
+
+    <h3>What we learned about users</h3>
+    <p>Through our design process we found that users value a product that provides a holistic overview of their health and offers tailored solutions depending on what they want to address, sleep, mood, or an irregular heart rate. People didn't want another single-metric tracker; they wanted context and guidance.</p>
+  </div>
+</section>
+
+<section class="section band-plum" id="testing">
+  <div class="wrap prose">
+    <span class="eyebrow">Testing</span>
+    <h2>Usability findings</h2>
+    <p>Our usability test confirmed the prototype was highly intuitive and easy to understand. Users appreciated the interactivity of the interface and the range of options available, like logging activity and interacting with helpful videos.</p>
+    <div class="callout callout--teal">
+      <div class="lab">Key refinement</div>
+      <p style="margin:0; color:var(--ink);">Testing revealed a small but important fix: adding hover feedback to all buttons and boxes so users could clearly tell what was interactive. It's a reminder that discoverability, not just aesthetics, drives confidence.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="wrap prose">
+    <span class="eyebrow">Process highlights</span>
+    <h2>How we got there</h2>
+  </div>
+  <div class="wrap" style="margin-top:24px;">
+    <div class="grid-2">
+      <div class="mini"><div class="num">1</div><h4>Research &amp; personas</h4><p>Competitive analysis and user research to define who we were designing for and what health goals mattered most to them.</p></div>
+      <div class="mini"><div class="num">2</div><h4>Paper prototyping</h4><p>Low-cost sketches to explore the device's core flows before committing to a direction.</p></div>
+      <div class="mini"><div class="num">3</div><h4>Wireframes &amp; visual design</h4><p>Lo-fi wireframes in Figma progressing into a polished, interactive visual design.</p></div>
+      <div class="mini"><div class="num">4</div><h4>Usability testing</h4><p>Moderated sessions to validate intuitiveness and surface refinements like hover feedback.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section band-cream" id="artifacts">
+  <div class="wrap prose">
+    <span class="eyebrow">Explore the work</span>
+    <h2>Project artifacts</h2>
+    <p>The full set of deliverables from research through final prototype:</p>
+    <div style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">
+      <a href="https://www.figma.com/proto/q32FE4CMJ4OmyKsG4MKrYX/Constrained-Design---Wearable-Device?node-id=177-955&scaling=scale-down&content-scaling=fixed&page-id=77%3A2343&starting-point-node-id=177%3A955&show-proto-sidebar=1" target="_blank" class="btn btn--primary" style="justify-content:space-between; width:100%;">Interactive Figma prototype <span>&#8599;</span></a>
+      <a href="https://www.figma.com/proto/q32FE4CMJ4OmyKsG4MKrYX/Constrained-Design---Wearable-Device?scaling=scale-down&content-scaling=fixed&page-id=0%3A1&node-id=2-124" target="_blank" class="btn btn--outline" style="justify-content:space-between; width:100%;">Lo-fi wireframe prototype <span>&#8599;</span></a>
+      <a href="https://docs.google.com/presentation/d/1BgK8U6ZlRNn3ZTII8W_6q849C74KI8YsZ6AW1-fWNZM/edit?usp=sharing" target="_blank" class="btn btn--outline" style="justify-content:space-between; width:100%;">Personas <span>&#8599;</span></a>
+      <a href="https://docs.google.com/document/d/1AvfrwPlaTm5sxXpqQ2g8ETWK9CyLu9hgKjmQxRa-Dng/edit?usp=sharing" target="_blank" class="btn btn--outline" style="justify-content:space-between; width:100%;">Competitive analysis, research &amp; paper prototyping <span>&#8599;</span></a>
+      <a href="https://docs.google.com/document/d/1dmKEHu7bdgXHqagEZ-CnBiobhMBR2aEgPsL3V27rEzg/edit?usp=sharing" target="_blank" class="btn btn--outline" style="justify-content:space-between; width:100%;">Usability testing <span>&#8599;</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Want to see more?</h2>
+      <p>Take a look at my other projects or get in touch.</p>
+      <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+        <a href="bff.html" class="btn btn--primary">Read the BFF case study</a>
+        <a href="index.html#work" class="btn btn--ghost" style="background:rgba(255,255,255,0.18); color:#fff;">All work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">Mia Vassilovski</div>
+    <div class="footer__links">
+      <a href="mailto:vassilovskim@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/mia-vassilovski-3975a42ab" target="_blank">LinkedIn</a>
+      <a href="assets/Mia-Vassilovski-Resume.pdf" target="_blank">Resume</a>
+    </div>
+    <div class="footer__copy">&copy; 2026 Mia Vassilovski</div>
+  </div>
+</footer>
+
+<script>
+  // Scrollspy: highlight the current section in the sticky subnav
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.subnav__links a[href^="#"]'));
+    if (!links.length) return;
+    var panel = document.getElementById('subnavLinks');
+    var toggle = document.querySelector('.subnav__toggle');
+    function closePanel() {
+      if (panel) panel.classList.remove('open');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    }
+    links.forEach(function (a) { a.addEventListener('click', closePanel); });
+    document.addEventListener('click', function (e) {
+      if (panel && panel.classList.contains('open') &&
+          !panel.contains(e.target) && !toggle.contains(e.target)) {
+        closePanel();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closePanel();
+    });
+    var map = {};
+    links.forEach(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      var sec = document.getElementById(id);
+      if (sec) map[id] = a;
+    });
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          links.forEach(function (l) { l.classList.remove('is-active'); });
+          if (map[e.target.id]) map[e.target.id].classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    Object.keys(map).forEach(function (id) { obs.observe(document.getElementById(id)); });
+  })();
+</script>
+
+<script>
+  // Close the mobile nav menu after a link tap, an outside click, or Escape
+  (function () {
+    var menu = document.getElementById('menu');
+    var toggle = document.querySelector('.nav__toggle');
+    if (!menu) return;
+    function close() { menu.classList.remove('open'); }
+    Array.prototype.forEach.call(menu.querySelectorAll('a'), function (a) {
+      a.addEventListener('click', close);
+    });
+    document.addEventListener('click', function (e) {
+      if (menu.classList.contains('open') && !menu.contains(e.target) &&
+          toggle && !toggle.contains(e.target)) { close(); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+</script>
+
+</body>
+</html>

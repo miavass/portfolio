@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BFF — Journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="journal">
+<div class="app">
+
+  <!-- ===== Mobile header ===== -->
+  <header class="mobile-header">
+    <div class="mh-inner">
+      <div class="mh-left">
+        <button class="icon-btn" id="menu-btn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+        <a class="brand" href="index.html"><img class="brand-img" src="bff-logo.png" alt="Budget-Friendly Finances"></a>
+      </div>
+      <div class="mh-right">
+        <a class="icon-btn muted" href="profile.html" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></a>
+        <button class="icon-btn avatar" type="button" onclick="openAdd(null)" aria-label="Add transaction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="sheet-overlay" id="sheet-overlay"></div>
+  <aside class="sheet" id="sheet">
+    <div class="sheet-head">
+      <a class="brand" href="index.html"><img class="brand-img" src="bff-logo.png" alt="Budget-Friendly Finances"></a>
+      <button class="icon-btn muted" id="sheet-close" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <nav class="sheet-nav">
+      <a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</a>
+      <a class="nav-link" href="history.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> History</a>
+      <a class="nav-link" href="goals.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg> Goals</a>
+      <a class="nav-link" href="coach.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.9L22 18l-2.3.6L19 21l-.7-2.4L16 18l2.3-.6z"/></svg> Coach</a>
+      <a class="nav-link active" href="journal.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M12 12.5c-.9-1.9-3.3-1.5-3.3.4 0 1.2 1.6 2.4 3.3 3.3 1.7-.9 3.3-2.1 3.3-3.3 0-1.9-2.4-2.3-3.3-.4z"/></svg> Journal</a>
+      <a class="nav-link" href="profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> Profile</a>
+      <button class="nav-link" type="button" onclick="closeSheet&&closeSheet();openAdd(null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Add transaction</button>
+    </nav>
+  </aside>
+
+  <!-- ===== Desktop sidebar ===== -->
+  <aside class="sidebar">
+    <div class="brand"><a href="index.html" style="display:flex;align-items:center;gap:8px"><img class="brand-img" src="bff-logo.png" alt="Budget-Friendly Finances"></a></div>
+    <nav class="sidebar-nav">
+      <a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Home</a>
+      <a class="nav-link" href="history.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> History</a>
+      <a class="nav-link" href="goals.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg> Goals</a>
+      <a class="nav-link" href="coach.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.9L22 18l-2.3.6L19 21l-.7-2.4L16 18l2.3-.6z"/></svg> Coach</a>
+      <a class="nav-link active" href="journal.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M12 12.5c-.9-1.9-3.3-1.5-3.3.4 0 1.2 1.6 2.4 3.3 3.3 1.7-.9 3.3-2.1 3.3-3.3 0-1.9-2.4-2.3-3.3-.4z"/></svg> Journal</a>
+      <button class="nav-link" type="button" onclick="openAdd(null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Add transaction</button>
+    </nav>
+    <div class="sidebar-foot">
+      <a class="nav-profile" href="profile.html"><span class="np-icon np-avatar js-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span class="np-text"><span class="np-name js-username">Profile</span><span class="np-sub">View &amp; settings</span></span></a>
+    </div>
+  </aside>
+
+  <!-- ===== Main ===== -->
+  <main class="main">
+    <div class="container">
+
+      <section class="head-row">
+        <span class="journal-head-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M12 12.5c-.9-1.9-3.3-1.5-3.3.4 0 1.2 1.6 2.4 3.3 3.3 1.7-.9 3.3-2.1 3.3-3.3 0-1.9-2.4-2.3-3.3-.4z"/></svg></span>
+        <div>
+          <h1 class="page-title">Journal</h1>
+          <p class="page-eyebrow" style="margin-top:2px">Private and confidential — only you can see this.</p>
+        </div>
+      </section>
+
+      <section class="card" style="margin-bottom:24px">
+        <label class="field-label" for="j-area">How did you feel about your spending today?</label>
+        <textarea class="journal-area" id="j-area" rows="5" placeholder="Today I bought coffee three times and it made me realize…"></textarea>
+        <div style="margin-top:12px;display:flex;justify-content:flex-end">
+          <button class="btn btn-primary" id="j-save" disabled>Save entry</button>
+        </div>
+      </section>
+
+      <section class="space-y">
+        <h2 class="card-title">Past entries</h2>
+        <div class="space-y" id="j-list"></div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- ===== Add transaction dialog (shared) ===== -->
+<div class="overlay" id="add-dialog">
+  <div class="dialog">
+    <h3>Add transaction</h3>
+    <p class="d-desc">Log a spend or income to keep your week accurate.</p>
+    <div class="dialog-body">
+      <label class="field"><span class="lbl">Where</span><input class="input" id="add-where" placeholder="Trader Joe's"></label>
+      <div class="two-col">
+        <label class="field"><span class="lbl">Amount ($)</span><input class="input" id="add-amount" type="number" inputmode="decimal" placeholder="0"></label>
+        <label class="field"><span class="lbl">Category</span><select class="input" id="add-category"></select></label>
+      </div>
+      <label class="field"><span class="lbl">Date</span><input class="input" id="add-date" type="date"></label>
+      <label class="field"><span class="lbl">Account</span><select class="input" id="add-account"></select></label>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-outline" id="add-cancel">Cancel</button>
+      <button class="btn btn-primary" id="add-save" disabled>Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== View journal entry dialog ===== -->
+<div class="overlay" id="j-view">
+  <div class="dialog">
+    <h3 id="j-view-date">Entry</h3>
+    <div class="dialog-body">
+      <p class="entry-text" id="j-view-text" style="white-space:pre-wrap"></p>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-outline" id="j-view-delete">Delete</button>
+      <button class="btn btn-primary" id="j-view-close">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="import.js"></script>
+</body>
+</html>

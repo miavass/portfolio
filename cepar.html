@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEPAR@Tufts Digital Hub — Case Study · Mia Vassilovski</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="A human factors case study: researching, designing and building a public front door for community-engaged participatory research at Tufts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Page-specific additions: "what CEPAR asked for" cards and requirement tags */
+  .ask-card { background:#fff; border:1px solid var(--border-soft); border-radius:12px; box-shadow:var(--shadow-sm); padding:22px 22px 20px; }
+  .ask-card blockquote { margin:0 0 16px; padding:0 0 0 14px; border-left:3px solid var(--rose); color:var(--ink); font-size:0.98rem; line-height:1.6; }
+  .ask-card .src { display:block; margin-top:6px; font-size:0.78rem; color:var(--ink-soft); }
+  .ask-card h5 { margin:0 0 8px; font-size:0.74rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--plum-dk); }
+  .ask-card ul { margin:0; padding-left:18px; color:var(--ink-soft); font-size:0.92rem; line-height:1.6; }
+  .ask-card li + li { margin-top:6px; }
+  .rtag { display:inline-block; font-size:0.68rem; font-weight:600; letter-spacing:0.04em; padding:2px 8px; border-radius:999px; background:var(--plum-lt); color:var(--plum-dk); margin-left:6px; vertical-align:2px; white-space:nowrap; }
+  .req-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .req { background:#fff; border:1px solid var(--border-soft); border-radius:14px; padding:16px 18px; box-shadow:var(--shadow-sm); }
+  .req .code { font-weight:600; color:var(--rose-dk); font-size:0.82rem; letter-spacing:0.04em; }
+  .req h4 { margin:2px 0 6px; font-size:1rem; }
+  .req p { margin:0; color:var(--ink-soft); font-size:0.9rem; }
+  .ia { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+  .ia span { background:#fff; border:1px solid var(--border); border-radius:999px; padding:8px 14px; font-size:0.9rem; color:var(--ink); }
+  .ia span b { color:var(--rose-dk); font-weight:600; }
+  .todo { display:inline-block; font-size:0.7rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; background:var(--amber-lt); color:var(--amber-dk); padding:3px 9px; border-radius:6px; margin-bottom:8px; }
+  .ba-compare.ask-first { grid-template-columns: 0.85fr 1.15fr; }
+  @media (max-width: 820px) { .req-grid { grid-template-columns:1fr; } .ba-compare.ask-first { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__brand">Mia Vassilovski</a>
+    <button class="nav__toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <nav class="nav__links" id="menu">
+      <a href="index.html">Home</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="assets/Mia-Vassilovski-Resume.pdf" target="_blank">Resume</a>
+      <a href="index.html#contact" class="nav__cta">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<div class="subnav">
+  <div class="subnav__inner">
+    <a href="index.html#work" class="subnav__back">&larr; Back to work</a>
+    <button class="subnav__toggle" aria-expanded="false" aria-controls="subnavLinks" onclick="var o=this.getAttribute('aria-expanded')==='true'; this.setAttribute('aria-expanded', o?'false':'true'); document.getElementById('subnavLinks').classList.toggle('open')">On this page <span class="chev">&#9662;</span></button>
+    <div class="subnav__links" id="subnavLinks">
+      <a href="#top">Top</a>
+      <a href="#overview">Overview &amp; problem</a>
+      <a href="#research">Research</a>
+      <a href="#direction">Requirements &amp; direction</a>
+      <a href="#pages">Page by page</a>
+      <a href="#p-home" class="subnav__sub">Home</a>
+      <a href="#p-directory" class="subnav__sub">Directory</a>
+      <a href="#p-profile" class="subnav__sub">Profiles</a>
+      <a href="#p-form" class="subnav__sub">Add / update profile</a>
+      <a href="#p-projects" class="subnav__sub">Projects &amp; Impact</a>
+      <a href="#p-contact" class="subnav__sub">Get in touch</a>
+      <a href="#access">Accessibility &amp; trust</a>
+      <a href="#next">Outcome &amp; next steps</a>
+      <a href="https://miavass.github.io/CEPAR-Tufts/" target="_blank" class="subnav__cta">View the prototype &#8599;</a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="cs-hero" id="top">
+  <div class="wrap prose">
+    <span class="eyebrow">ENP161 Human Factors Engineering · Client project for CEPAR@Tufts</span>
+    <h1>A front door for community-engaged research at Tufts</h1>
+    <p class="lead">CEPAR@Tufts brings together researchers who work <em>with</em> communities, not just about them, but there was no good place to see who does this work or how to get involved. As my team's Builder, I turned our research into a working website where anyone can understand CEPAR, find the right person, and take a clear next step.</p>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:8px;">
+      <a href="https://miavass.github.io/CEPAR-Tufts/" target="_blank" class="btn btn--primary">View the live prototype &#8599;</a>
+      <a href="#pages" class="btn btn--outline">See it page by page &#8595;</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:36px;">
+    <div class="cs-hero__meta">
+      <div><div class="k">My role</div><div class="v">Builder (design &amp; front-end development) · student research lead</div></div>
+      <div><div class="k">Type</div><div class="v">Client project, 5-person team</div></div>
+      <div><div class="k">Deliverables</div><div class="v">8-page working prototype, research synthesis, requirements</div></div>
+      <div><div class="k">Focus</div><div class="v">Findability, trust &amp; low-maintenance design</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section--tight">
+  <div class="wrap">
+    <div class="cs-banner" style="background:#EAF0FA; min-height:0; padding:22px;">
+      <div class="mock" style="width:100%;">
+        <div class="mock__bar"><i></i><i></i><i></i><span class="mock__url">miavass.github.io/CEPAR-Tufts</span></div>
+        <img class="ba-shot" src="assets/cepar/home.jpg" alt="The CEPAR@Tufts prototype homepage: a plain-language introduction, a forum photo, and five 'Where do you want to start?' entry points.">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="section" id="overview">
+  <div class="wrap prose">
+    <span class="eyebrow">Overview</span>
+    <h2>A growing coalition with no front door</h2>
+    <p><strong>The problem:</strong> CEPAR@Tufts existed online as a single page nested inside the Tisch College Community Research Center's site. You could only find it if you already knew it was there. It had no directory of members and no list of projects, so researchers found collaborators through word of mouth and outdated faculty pages, students rarely heard about CEPAR at all, and community partners couldn't see who at Tufts did work like theirs.</p>
+    <p style="margin-top:14px;"><strong>The brief:</strong> CEPAR asked for a public hub that helps people understand CEPAR, discover who does this work, see projects and impact, and find a way into the network. They were clear about one thing: <em>"A modest, useful site that can actually go live is more valuable than an elaborate concept that CEPAR cannot implement or maintain."</em> With no full-time staff to keep it running, the maintenance cost of every feature became part of the design problem.</p>
+    <p style="margin-top:14px;"><strong>My role:</strong> Our team of five split the research by user group, and I led research with students. As the team's Builder, I designed and programmed the website itself and ran the design iterations after each round of client and user feedback.</p>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="section band-cream" id="research">
+  <div class="wrap prose">
+    <span class="eyebrow">Research</span>
+    <h2>Five user groups, one shared need: context</h2>
+    <p>We mapped five user groups, CEPAR researchers and staff, Tufts leaders, community partners, students, and funders, and gathered evidence from each: interviews with researchers, community partners and fundraising professionals, a student survey, an email questionnaire to deans and department chairs, a review of peer universities' directories, and two prototype reviews with the CEPAR team.</p>
+  </div>
+  <div class="wrap" style="margin-top:24px;">
+    <div class="stats">
+      <div class="stat"><div class="n">4 of 4</div><div class="l">students surveyed had never heard of CEPAR</div></div>
+      <div class="stat"><div class="n">4 of 4</div><div class="l">researchers and partners judged fit by someone's current work</div></div>
+      <div class="stat"><div class="n">6+</div><div class="l">names a dean listed for this kind of research</div></div>
+      <div class="stat"><div class="n">2</div><div class="l">prototype reviews with the CEPAR team</div></div>
+    </div>
+  </div>
+  <div class="wrap prose" style="margin-top:28px;">
+    <h3>What we learned</h3>
+    <ul>
+      <li><strong>Discovery runs on networks.</strong> People find collaborators through referrals: "Ask around and start with people I know." Anyone outside those networks gets left out.</li>
+      <li><strong>Current work shows fit.</strong> Titles and departments aren't enough. A researcher asked simply, "What studies are they currently in?"</li>
+      <li><strong>The field has no single name.</strong> A dean listed CBPR, PAR, YPAR, civically engaged research and more. Search built on one vocabulary misses people who use another.</li>
+      <li><strong>Leaders and funders want one good example, not inflated numbers.</strong> Exaggerated claims were the top reason a leader would distrust a page.</li>
+      <li><strong>Students need it explained at a glance.</strong> Two of four misread the term, and all four finished a ten-minute survey in under four minutes.</li>
+    </ul>
+  </div>
+  <div class="wrap prose" style="margin-top:24px;">
+    <div class="callout callout--plum">
+      <div class="lab">Keeping the evidence honest</div>
+      <p style="margin:8px 0 0; color:var(--ink);">Where we couldn't reach enough real users in time, we used AI stand-in participants, but only to generate hypotheses, and we checked them against real responses. The AI "leader" predicted deans would want statistics; the real deans asked for a well-documented example. The real answers won, and AI responses never counted as evidence.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REQUIREMENTS & DIRECTION -->
+<section class="section" id="direction">
+  <div class="wrap prose">
+    <span class="eyebrow">Requirements &amp; direction</span>
+    <h2>From findings to requirements</h2>
+    <p>We turned the findings into a short list of first-release requirements, each with an acceptance check we could test. Every page decision below traces back to one of these codes.</p>
+  </div>
+  <div class="wrap" style="margin-top:22px;">
+    <div class="req-grid">
+      <div class="req"><div class="code">R1</div><h4>Find relevant people</h4><p>Search and filter by topic, method, community, place, discipline or school. Check: a pilot user finds relevant work within 90 seconds.</p></div>
+      <div class="req"><div class="code">R2</div><h4>Assess collaboration fit</h4><p>Profiles show current work, methods, community partners and interests. Check: a user explains a plausible fit in their own words.</p></div>
+      <div class="req"><div class="code">R3</div><h4>Make first contact</h4><p>A clear, named contact route with a CEPAR fallback. Check: a user finds the right contact without help.</p></div>
+      <div class="req"><div class="code">R4</div><h4>Keep information current</h4><p>Every profile shows when it was last confirmed, and members can update it themselves. Check: a member completes an update.</p></div>
+      <div class="req"><div class="code">P0</div><h4>Approve before publishing</h4><p>Nothing about a person or partner goes public without review and consent.</p></div>
+      <div class="req"><div class="code">P1 · P2</div><h4>Orient newcomers &amp; supporters</h4><p>A plain-language introduction and student route (P1), and concrete project examples for leaders and funders (P2).</p></div>
+    </div>
+  </div>
+  <div class="wrap prose" style="margin-top:44px;">
+    <h3>Three approaches, one combined direction</h3>
+    <p>We explored three meaningfully different ways into the hub before converging, and kept the strongest part of each.</p>
+  </div>
+  <div class="wrap" style="margin-top:20px;">
+    <div class="grid-3">
+      <div class="mini"><div class="num">A</div><h4>Start with people</h4><p>A shared directory leading to full profiles. Covered R1–R4 and is the easiest to keep current, so it became the base.</p></div>
+      <div class="mini"><div class="num">B</div><h4>Start with projects</h4><p>A directory alone doesn't show impact, so we added Projects &amp; Impact for leaders and supporters.</p></div>
+      <div class="mini"><div class="num">C</div><h4>Start with who you are</h4><p>Optional "I'm a…" entry points on the homepage give newcomers a starting place without forcing a role.</p></div>
+    </div>
+  </div>
+  <div class="wrap prose" style="margin-top:28px;">
+    <p style="margin-bottom:6px;"><strong>The resulting structure,</strong> organized by what visitors want to do rather than how CEPAR is organized:</p>
+    <div class="ia">
+      <span>Home</span><span>About CEPAR</span><span>Directory <b>&rarr; Profiles</b></span><span>Add / update profile</span><span>Projects &amp; Impact</span><span>Events</span><span>Get in touch</span>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE BY PAGE -->
+<section class="section band-cream" id="pages">
+  <div class="wrap prose">
+    <span class="eyebrow">Page by page</span>
+    <h2>What CEPAR asked for, and how I built it</h2>
+    <p>For each page: what the brief and our research asked for, the page I built, and the human factors reasoning behind it.</p>
+  </div>
+
+  <!-- HOME -->
+  <div class="wrap prose d-sec" id="p-home" style="margin-top:28px;">
+    <h3>Home: understand CEPAR in seconds</h3>
+    <p>Most visitors arrive not knowing what CEPAR is or what "community-engaged participatory research" means, so the homepage has one job: explain it plainly, then point each kind of visitor somewhere useful.</p>
+  </div>
+  <div class="wrap" style="margin-top:20px;">
+    <div class="ba-compare ask-first">
+      <div class="ba-item is-before">
+        <div class="ba-tag"><span class="d"></span>What CEPAR asked for</div>
+        <div class="ask-card">
+          <blockquote>"Help newcomers quickly understand CEPAR, community-engaged and participatory research, the values behind the work, and why it matters."<span class="src">CEPAR brief</span></blockquote>
+          <h5>What research showed</h5>
+          <ul>
+            <li>None of the four students surveyed had heard of CEPAR, and two misread the term.</li>
+            <li>Every student skimmed: all finished in under four minutes.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ba-item is-after">
+        <div class="ba-tag"><span class="d"></span>What I built</div>
+        <div class="mock">
+          <div class="mock__bar"><i></i><i></i><i></i><span class="mock__url">miavass.github.io/CEPAR-Tufts</span></div>
+          <img class="ba-shot" src="assets/cepar/home.jpg" alt="Prototype homepage with a plain-language definition and five role-based entry points.">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:20px;">
+    <div class="moves">
+      <p class="moves__lab">How I translated it</p>
+      <ul>
+        <li><strong>A plain-language definition first (cognitive load).</strong> One sentence on what CEPAR is, then "What is Community-Engaged Participatory Research?" in everyday words, with no paragraphs to wade through. <span class="rtag">P1</span></li>
+        <li><strong>"Where do you want to start?" (wayfinding).</strong> Five entry points, researcher, community partner, student, leader or funder, and "I want to join", each opening the right starting page. They're optional, since people often hold more than one role. <span class="rtag">P1</span></li>
+        <li><strong>Real people, not stock imagery (trust).</strong> Photos from CEPAR's own forums show the community behind the work.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DIRECTORY -->
+  <div class="wrap prose d-sec d-div" id="p-directory">
+    <h3>Directory: search the way people actually search</h3>
+    <p>The directory is the core of the hub. The brief specifically warned against a plain alphabetical list, and our research showed every visitor looks for people differently.</p>
+  </div>
+  <div class="wrap" style="margin-top:20px;">
+    <div class="ba-compare ask-first">
+      <div class="ba-item is-before">
+        <div class="ba-tag"><span class="d"></span>What CEPAR asked for</div>
+        <div class="ask-card">
+          <blockquote>"Do not assume that an alphabetical list of people is the right answer. Think carefully about how people actually search for collaborators and expertise."<span class="src">CEPAR brief</span></blockquote>
+          <h5>What research showed</h5>
+          <ul>
+            <li>Each student ranked a different search option first: community, discipline, or topic.</li>
+            <li>The CEPAR team asked for Add and Update buttons where members would see them.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ba-item is-after">
+        <div class="ba-tag"><span class="d"></span>What I built</div>
+        <div class="mock">
+          <div class="mock__bar"><i></i><i></i><i></i><span class="mock__url">miavass.github.io/CEPAR-Tufts/find.html</span></div>
+          <img class="ba-shot" src="assets/cepar/directory.jpg" alt="Directory with a describe-what-you're-looking-for search box and a filter panel open on six facets with match counts.">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:20px;">
+    <div class="moves">
+      <p class="moves__lab">How I translated it</p>
+      <ul>
+        <li><strong>Many ways in, not one (flexibility).</strong> A "describe what you're looking for" search, plus six filters: topic, method, community, geographic area, discipline and school. Counts update as you tick, so you never filter your way into an empty page blind. <span class="rtag">R1</span></li>
+        <li><strong>Add and Update at the top (visibility).</strong> Following the CEPAR team's review, joining or fixing your profile is the first thing a member sees, not a link buried in the footer. <span class="rtag">R4</span></li>
+        <li><strong>A person behind every dead end (error recovery).</strong> When a search finds nothing, the page says so plainly, offers a one-click reset, and points to "Ask TCRC", the people who know the network best. <span class="rtag">R3</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:22px;">
+    <div class="ba-compare ask-first">
+      <div class="ba-item is-before">
+        <div class="ba-tag"><span class="d"></span>Edge case I designed for</div>
+        <div class="ask-card">
+          <blockquote>A community partner searches "YPAR", one of the many names for this work. No profile uses that exact word.</blockquote>
+          <h5>Recovery path</h5>
+          <ul>
+            <li>A clear "no one matches" message with a reset link</li>
+            <li>A broader search ("youth") brings results back</li>
+            <li>"Not finding the right person? Ask TCRC" is always there</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ba-item is-after">
+        <div class="ba-tag"><span class="d"></span>What the user sees</div>
+        <div class="mock">
+          <div class="mock__bar"><i></i><i></i><i></i><span class="mock__url">miavass.github.io/CEPAR-Tufts/find.html</span></div>
+          <img class="ba-shot" src="assets/cepar/ypar.jpg" alt="A search for YPAR returns no matches, with a reset link and an Ask TCRC banner below.">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="wrap prose d-sec d-div" id="p-profile">
+    <h3>Profiles: enough context to judge fit</h3>
+    <p>Finding a name isn't the goal. People need to decide whether someone is worth contacting, and then actually reach them.</p>
+  </div>
+  <div class="wrap" style="margin-top:20px;">
+    <div class="ba-compare ask-first">
+      <div class="ba-item is-before">
+        <div class="ba-tag"><span class="d"></span>What CEPAR asked for</div>
+        <div class="ask-card">
+          <blockquote>"What information do people actually use when deciding whom to contact? … What happens after someone finds a promising person?"<span class="src">CEPAR brief</span></blockquote>
+          <h5>What research showed</h5>
+          <ul>
+            <li>All four researchers and partners judged fit by current work: "What studies are they currently in?"</li>
+            <li>Outdated faculty pages and unanswered emails stalled connections.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ba-item is-after">
+        <div class="ba-tag"><span class="d"></span>What I built</div>
+        <div class="mock">
+          <div class="mock__bar"><i></i><i></i><i></i><span class="mock__url">miavass.github.io/CEPAR-Tufts/profile.html</span></div>
+          <img class="ba-shot" src="assets/cepar/profile.jpg" alt="A sample profile leading with current work and community partner, a Confirmed badge, and Ask for an introduction.">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:20px;">
+    <div class="moves">
+      <p class="moves__lab">How I translated it</p>
+      <ul>
+        <li><strong>Current work leads (information hierarchy).</strong> The first thing under the name is what the person is working on now and with which community partner, followed by topics, methods, communities, places and what they want to work on next. <span class="rtag">R2</span></li>
+        <li><strong>A freshness badge (system status).</strong> "Confirmed Dec 2026" ages automatically to "Needs review", so visitors can tell current information from stale, which was the biggest trust problem with faculty pages. <span class="rtag">R4</span></li>
+        <li><strong>"Ask for an introduction" (reducing friction).</strong> Instead of a cold email that may go unanswered, TCRC connects you. "Open to" tags show who's looking for co-investigators, partners or students. <span class="rtag">R3</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="wrap prose d-sec d-div" id="p-form">
+    <h3>Add / update profile: designed to stay current</h3>
+    <p>With no one paid to maintain the hub, the profile form had to make keeping information accurate almost effortless, for members and for CEPAR.</p>
+  </div>
+  <div class="wrap" style="margin-top:20px;">
+    <div class="ba-compare ask-first">
+      <div class="ba-item is-before">
+        <div class="ba-tag"><span class="d"></span>What CEPAR asked for</div>
+        <div class="ask-card">
+          <blockquote>"What is the smallest amount of ongoing work required to keep the system useful, current, and alive?"<span class="src">CEPAR brief</span></blockquote>
+          <h5>What the CEPAR team asked for</h5>
+          <ul>
+            <li>Updates through a form, with no logins</li>
+            <li>A Tufts email check and a fixed keyword list</li>
+            <li>Review before anything is published</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ba-item is-after">
+        <div class="ba-tag"><span class="d"></span>What I built</div>
+        <div class="mock">
+          <div class="mock__bar"><i></i><i></i><i></i><span class="mock__url">miavass.github.io/CEPAR-Tufts/add-profile.html</span></div>
+          <img class="ba-shot" src="assets/cepar/form.jpg" alt="Update-profile form with an error summary asking for a tufts.edu address, and a profile chosen from a name list.">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:20px;">
+    <div class="moves">
+      <p class="moves__lab">How I translated it</p>
+      <ul>
+        <li><strong>Recognition over recall.</strong> Returning members pick their name and everything they entered before fills in, so they change only what's different. <span class="rtag">R4</span></li>
+        <li><strong>Errors you can fix in one click (error recovery).</strong> Using a non-Tufts email shows a "Please fix 1 thing" summary that links straight to the field, and nothing else they typed is lost. <span class="rtag">P0</span></li>
+        <li><strong>A shared vocabulary (consistency).</strong> Topics and methods come from a fixed list so searches find people, with a "Missing a keyword?" box so the list can grow deliberately.</li>
+        <li><strong>Consent built in (trust).</strong> Submissions are reviewed before they appear, and named community partners are checked with first. Each submission arrives by email, so there's no database or login system for CEPAR to run. <span class="rtag">P0</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="wrap prose d-sec d-div" id="p-projects">
+    <h3>Projects &amp; Impact: one good example beats a big number</h3>
+    <p>Leaders and supporters told us a directory of names wasn't enough. They needed to see what the work actually looks like.</p>
+  </div>
+  <div class="wrap" style="margin-top:20px;">
+    <div class="ba-compare ask-first">
+      <div class="ba-item is-before">
+        <div class="ba-tag"><span class="d"></span>What CEPAR asked for</div>
+        <div class="ask-card">
+          <blockquote>"Explore ways to surface current work and Tufts' longer history of community-engaged research through projects, … partnerships, stories, impact examples."<span class="src">CEPAR brief</span></blockquote>
+          <h5>What research showed</h5>
+          <ul>
+            <li>Both deans asked for "a well documented example," and distrusted exaggerated claims.</li>
+            <li>A community partner preferred projects organized by topic, with short summaries.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ba-item is-after">
+        <div class="ba-tag"><span class="d"></span>What I built</div>
+        <div class="mock">
+          <div class="mock__bar"><i></i><i></i><i></i><span class="mock__url">miavass.github.io/CEPAR-Tufts/work.html</span></div>
+          <img class="ba-shot" src="assets/cepar/work.jpg" alt="Projects and Impact page with project cards showing status, partner and Tufts lead.">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:20px;">
+    <div class="moves">
+      <p class="moves__lab">How I translated it</p>
+      <ul>
+        <li><strong>Every project names its partner and its status (transparency).</strong> Cards show the community partner, the Tufts lead (linked to their profile), and an Active or Completed label with dates. <span class="rtag">R2</span> <span class="rtag">R4</span></li>
+        <li><strong>Examples, not inflated statistics (credibility).</strong> Two-sentence summaries describe what the community did and what changed, the format leaders said they'd trust. <span class="rtag">P2</span></li>
+        <li><strong>Grows from profiles (maintenance).</strong> Members can choose to feature a project when they update their profile, so the page fills itself instead of needing an editor.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="wrap prose d-sec d-div" id="p-contact">
+    <h3>Get in touch: always a person to ask</h3>
+    <p>Every path through the hub ends in a conversation, so contact had to work for someone who doesn't know Tufts' org chart.</p>
+  </div>
+  <div class="wrap" style="margin-top:20px;">
+    <div class="ba-compare ask-first">
+      <div class="ba-item is-before">
+        <div class="ba-tag"><span class="d"></span>What CEPAR asked for</div>
+        <div class="ask-card">
+          <blockquote>"Community partner: understand relevant Tufts capabilities and how to make contact."<span class="src">CEPAR brief</span></blockquote>
+          <h5>What research showed</h5>
+          <ul>
+            <li>A supporter wanted to email "a named person" before any commitment.</li>
+            <li>A community partner worried that indirect routes leave you waiting with no answer.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ba-item is-after">
+        <div class="ba-tag"><span class="d"></span>What I built</div>
+        <div class="mock">
+          <div class="mock__bar"><i></i><i></i><i></i><span class="mock__url">miavass.github.io/CEPAR-Tufts/contact.html</span></div>
+          <img class="ba-shot" src="assets/cepar/contact.jpg" alt="Contact form with an I am a… menu set to Community partner and a line explaining where the message will go.">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:20px;">
+    <div class="moves">
+      <p class="moves__lab">How I translated it</p>
+      <ul>
+        <li><strong>"I am a…" routing (feedback).</strong> Choosing who you are shows, right away, where your message will go, so no one sends a message into the void. <span class="rtag">R3</span></li>
+        <li><strong>Named people with roles (trust).</strong> Each contact lists what they can help with, plus a general inbox for anyone unsure who to ask.</li>
+        <li><strong>No insider knowledge required (plain language).</strong> Community organizations are told directly: "You do not need to know which department to approach."</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESSIBILITY & TRUST -->
+<section class="section" id="access">
+  <div class="wrap prose">
+    <span class="eyebrow">Accessibility &amp; trust</span>
+    <h2>Core requirements, not polish</h2>
+    <p>The brief named accessibility, trust and maintenance as core requirements, so they shaped the build from the first page rather than being checked at the end.</p>
+  </div>
+  <div class="wrap" style="margin-top:22px;">
+    <div class="grid-2">
+      <div class="mock">
+        <div class="mock__bar"><i></i><i></i><i></i><span class="mock__url">Display settings</span></div>
+        <img class="ba-shot" src="assets/cepar/a11y.jpg" alt="Display settings panel with larger text, high contrast, reduce motion and dark mode.">
+      </div>
+      <div class="prose">
+        <ul>
+          <li><strong>Display settings on every page:</strong> larger text, high contrast, reduced motion and dark mode, remembered across the site.</li>
+          <li><strong>Works for keyboards and screen readers:</strong> a skip link, semantic headings, labeled controls, and status messages announced as filters change.</li>
+          <li><strong>Graceful without JavaScript:</strong> if the directory can't load, the page says so and gives an email to write to instead.</li>
+          <li><strong>Honest about what's real:</strong> sample profiles and projects are clearly labeled as invented, and placeholder quotes are marked as placeholders, so nothing invented could be mistaken for a real person's work.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOME -->
+<section class="section band-cream" id="next">
+  <div class="wrap prose">
+    <span class="eyebrow">Outcome &amp; next steps</span>
+    <h2>Something real, and a foundation to build on</h2>
+    <p>The prototype is live as an eight-page working site: home, about, a filterable directory, full profiles, a working profile form, projects, events and contact. CEPAR can send someone a link to it today and say, as the brief hoped, "This is CEPAR at Tufts."</p>
+  </div>
+  <div class="wrap prose" style="margin-top:22px;">
+    <div class="callout callout--teal">
+      <span class="todo">To fill in after testing</span>
+      <div class="lab">Usability testing</div>
+      <p style="margin:8px 0 0; color:var(--ink);">Planned with 2 faculty, 2 community partners, 3 students, 1 supporter and 1 leader, measuring whether each could find a relevant person within 90 seconds, explain a fit, find the right contact, and complete a profile update. Add the results and the changes they led to here.</p>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:24px;">
+    <div class="grid-3">
+      <div class="mini"><div class="num">1</div><h4>Search that knows synonyms</h4><p>So "YPAR", "CBPR" and "participatory action research" all find the same people.</p></div>
+      <div class="mini"><div class="num">2</div><h4>Direct contact on profiles</h4><p>Alongside TCRC introductions, with a note saying who will reply and when.</p></div>
+      <div class="mini"><div class="num">3</div><h4>A project map, later</h4><p>Postponed: peer sites showed maps are hard to use and to make accessible, so the list stays the main view.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Try the prototype</h2>
+      <p>The full working prototype is live. Profiles and projects are invented samples.</p>
+      <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+        <a href="https://miavass.github.io/CEPAR-Tufts/" target="_blank" class="btn btn--primary">View the prototype &#8599;</a>
+        <a href="index.html#work" class="btn btn--ghost" style="background:rgba(255,255,255,0.18); color:#fff;">All work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">Mia Vassilovski</div>
+    <div class="footer__links">
+      <a href="mailto:vassilovskim@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/mia-vassilovski-3975a42ab" target="_blank">LinkedIn</a>
+      <a href="assets/Mia-Vassilovski-Resume.pdf" target="_blank">Resume</a>
+    </div>
+    <div class="footer__copy">&copy; 2026 Mia Vassilovski</div>
+  </div>
+</footer>
+
+</body>
+</html>

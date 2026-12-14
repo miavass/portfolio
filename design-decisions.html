@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BFF — Design Decisions & Rationale · Mia Vassilovski</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="The key product and interaction decisions behind BFF, a judgment-free budgeting app, each with the reasoning and the benefit to the user.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__brand">Mia Vassilovski</a>
+    <button class="nav__toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <nav class="nav__links" id="menu">
+      <a href="index.html">Home</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="assets/Mia-Vassilovski-Resume.pdf" target="_blank">Resume</a>
+      <a href="index.html#contact" class="nav__cta">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="cs-hero">
+  <div class="wrap">
+    <a href="bff.html" class="backlink">&larr; Back to case study</a>
+  </div>
+  <div class="wrap prose">
+    <span class="eyebrow">BFF · Budget-Friendly Finances</span>
+    <h1>Design Decisions &amp; Rationale</h1>
+    <p class="lead">A record of the key product and interaction decisions behind BFF and the reasoning behind each one. Every entry states the decision, why I made it, and the benefit to the user.</p>
+    <p style="margin-top:18px;"><a href="https://bff-web.netlify.app/" target="_blank" rel="noopener" class="btn btn--primary" style="background:var(--plum); color:#fff;">Launch the live app &#8599;</a></p>
+  </div>
+</section>
+
+<!-- DECISIONS -->
+<section class="section" style="padding-top:28px; padding-bottom:40px;">
+  <div class="wrap prose">
+    <div class="decisions">
+
+      <div class="decision">
+        <div class="decision__head">
+          <div class="decision__num">1</div>
+          <h3>Manual entry &amp; statement upload instead of automatic bank linking</h3>
+        </div>
+        <div class="decision__row"><div class="decision__lab">Decision</div><p>Users add transactions by hand or upload a downloaded bank statement (CSV/OFX/QFX), rather than connecting BFF directly to a live bank account via an aggregator.</p></div>
+        <div class="decision__row"><div class="decision__lab">Why I chose it</div><p>Automatic bank feeds make money invisible, the app tracks spending for you, so you never actually look at it. Requiring a small, deliberate act keeps the user in contact with their own money and builds the habit of noticing it. It also avoids asking a first-time budgeter to hand over bank credentials to a third party before they trust the product.</p></div>
+        <div class="decision__row"><div class="decision__lab">User benefit</div><p>Users feel ownership and accountability over their finances, stay aware of where money actually goes, and never have to share sensitive banking logins to get started.</p></div>
+      </div>
+
+      <div class="decision">
+        <div class="decision__head">
+          <div class="decision__num">2</div>
+          <h3>Every number is computed live from the user&rsquo;s own transactions</h3>
+        </div>
+        <div class="decision__row"><div class="decision__lab">Decision</div><p>Balance, weekly in/out, budget usage, and every chart are calculated from the transactions the user logs, nothing on the dashboard is hand-typed or placeholder.</p></div>
+        <div class="decision__row"><div class="decision__lab">Why I chose it</div><p>A budgeting tool only earns trust if the numbers are real. Tying every figure back to a transaction the user entered themselves creates a clear cause and effect: log a coffee, watch &ldquo;Food this week&rdquo; move. That kind of immediate feedback helps the habit stick.</p></div>
+        <div class="decision__row"><div class="decision__lab">User benefit</div><p>The dashboard is always honest and personal, users can trust it and can see exactly why a number changed.</p></div>
+      </div>
+
+      <div class="decision">
+        <div class="decision__head">
+          <div class="decision__num">3</div>
+          <h3>A weekly view instead of a monthly one</h3>
+        </div>
+        <div class="decision__row"><div class="decision__lab">Decision</div><p>The home dashboard is framed around &ldquo;This week&rdquo;, weekly income, spending, and budget pacing, rather than the monthly cycle most finance apps default to.</p></div>
+        <div class="decision__row"><div class="decision__lab">Why I chose it</div><p>A month is too long a feedback loop for someone learning to budget; by the time the statement lands, the money is already spent. A week is short enough to course-correct and small enough not to feel overwhelming, and it maps to how students and young adults actually experience money.</p></div>
+        <div class="decision__row"><div class="decision__lab">User benefit</div><p>Users get frequent, low-pressure feedback and can adjust their spending before the week gets away from them.</p></div>
+      </div>
+
+      <div class="decision">
+        <div class="decision__head">
+          <div class="decision__num">4</div>
+          <h3>Plain-language categories you can make your own</h3>
+        </div>
+        <div class="decision__row"><div class="decision__lab">Decision</div><p>The default categories are Food, Transport, Fun, School, Rent, and Other, plain-language labels that fit a student or young adult&rsquo;s life instead of an accountant&rsquo;s chart of accounts. They&rsquo;re only a starting point, though: users can rename or remove them and create their own, each with its own icon sticker and color, so budgeting feels a little creative while staying clear and quick to log.</p></div>
+        <div class="decision__row"><div class="decision__lab">Why I chose it</div><p>Category labels are the vocabulary the user thinks in every time they log a purchase. Sensible, plain-language defaults remove the blank-slate burden of setup. And letting people customize the labels, icons, and colors lets them shape the app around their own life, so categorizing feels personal instead of like corporate data entry.</p></div>
+        <div class="decision__row"><div class="decision__lab">User benefit</div><p>Logging is faster and lower-effort, the categories feel relevant, and personalizing them gives users a sense of ownership that keeps them coming back.</p></div>
+      </div>
+
+      <div class="decision">
+        <div class="decision__head">
+          <div class="decision__num">5</div>
+          <h3>An editable preview before any imported data is saved</h3>
+        </div>
+        <div class="decision__row"><div class="decision__lab">Decision</div><p>Uploaded statements are auto-categorized, then shown in a preview the user can correct (fix a category, drop a row) before anything is committed to their history.</p></div>
+        <div class="decision__row"><div class="decision__lab">Why I chose it</div><p>Auto-categorization is helpful but never perfect. Letting the automation do the heavy lifting while the person stays the final approver keeps wrong data from quietly polluting their numbers, and keeps them in control of their own record.</p></div>
+        <div class="decision__row"><div class="decision__lab">User benefit</div><p>Users get the speed of automation without losing trust or control, and mistakes are caught before they matter.</p></div>
+      </div>
+
+      <div class="decision">
+        <div class="decision__head">
+          <div class="decision__num">6</div>
+          <h3>Category budgets that track and alert automatically</h3>
+        </div>
+        <div class="decision__row"><div class="decision__lab">Decision</div><p>A budget is set on a category (e.g. cap Food per week); &ldquo;spent so far&rdquo; is then summed automatically from matching transactions, and BFF alerts the user as they approach the cap.</p></div>
+        <div class="decision__row"><div class="decision__lab">Why I chose it</div><p>The point of a budget is to warn you before you overspend, not to make you do the math. Keying budgets to categories the user already logs means the tracking is basically free: set it once and the app watches it for you.</p></div>
+        <div class="decision__row"><div class="decision__lab">User benefit</div><p>Users get a set-and-forget guardrail that does the monitoring work for them.</p></div>
+      </div>
+
+      <div class="decision">
+        <div class="decision__head">
+          <div class="decision__num">7</div>
+          <h3>A private, judgment-free journal alongside the numbers</h3>
+        </div>
+        <div class="decision__row"><div class="decision__lab">Decision</div><p>BFF includes a journal, clearly labeled &ldquo;Private and confidential, only you can see this,&rdquo; sitting next to the financial data.</p></div>
+        <div class="decision__row"><div class="decision__lab">Why I chose it</div><p>Money is emotional, and spending decisions are driven by feelings the numbers alone don&rsquo;t capture. Giving users a private place to reflect treats real behavior change as the goal, not just data tracking, and the explicit privacy promise makes it safe to be honest.</p></div>
+        <div class="decision__row"><div class="decision__lab">User benefit</div><p>Users can process the &ldquo;why&rdquo; behind their spending in a space that feels safe and personal.</p></div>
+      </div>
+
+      <div class="decision">
+        <div class="decision__head">
+          <div class="decision__num">8</div>
+          <h3>AI Coach ships locked as a clear premium upgrade</h3>
+        </div>
+        <div class="decision__row"><div class="decision__lab">Decision</div><p>The full budgeting product, logging, budgets, goals, journal, dashboard, is free and complete; the AI Coach ships behind an upgrade screen as a future paid add-on.</p></div>
+        <div class="decision__row"><div class="decision__lab">Why I chose it</div><p>Nothing essential is paywalled, so a new user gets a genuinely useful product on day one and the value is proven before any ask for money. The Coach then acts as a clear, honest step up rather than a gate on the basics.</p></div>
+        <div class="decision__row"><div class="decision__lab">User benefit</div><p>Users get real value for free and can see exactly what a paid tier would add before deciding.</p></div>
+      </div>
+
+      <div class="decision">
+        <div class="decision__head">
+          <div class="decision__num">9</div>
+          <h3>Built-in accessibility controls</h3>
+        </div>
+        <div class="decision__row"><div class="decision__lab">Decision</div><p>The Profile page offers larger text (bumps the base to 18px), high contrast (stronger borders and text), and reduce motion (minimizes animation).</p></div>
+        <div class="decision__row"><div class="decision__lab">Why I chose it</div><p>A finance tool people rely on has to work for all users. Building these controls in, rather than assuming the browser will handle it, makes BFF more comfortable for everyone.</p></div>
+        <div class="decision__row"><div class="decision__lab">User benefit</div><p>Anyone can tune the interface to their own needs and situation, not just users with a disability, so BFF stays comfortable to use in any context.</p></div>
+      </div>
+
+      <div class="decision">
+        <div class="decision__head">
+          <div class="decision__num">10</div>
+          <h3>A warm, non-shaming brand and tone</h3>
+        </div>
+        <div class="decision__row"><div class="decision__lab">Decision</div><p>The product is &ldquo;BFF, Budget-Friendly Finances&rdquo;: a friendly-best-friend framing, gentle nudges, and encouraging copy rather than red-alert, guilt-driven messaging.</p></div>
+        <div class="decision__row"><div class="decision__lab">Why I chose it</div><p>Shame is the main reason people avoid looking at their money, and an app that makes them feel bad gets deleted. A supportive, approachable voice lowers the anxiety around personal finance, so users actually keep coming back and give the habit a chance to form.</p></div>
+        <div class="decision__row"><div class="decision__lab">User benefit</div><p>Users feel supported rather than judged, which keeps them engaged instead of avoidant.</p></div>
+      </div>
+
+      <div class="decision">
+        <div class="decision__head">
+          <div class="decision__num">11</div>
+          <h3>The core action, logging, is always one tap away</h3>
+        </div>
+        <div class="decision__row"><div class="decision__lab">Decision</div><p>An &ldquo;Add transaction&rdquo; action is persistently available, a quick-add on the dashboard and a global add button in the navigation, on every page.</p></div>
+        <div class="decision__row"><div class="decision__lab">Why I chose it</div><p>The single biggest failure mode of budgeting apps is that people stop logging. Making the core action frictionless and reachable from anywhere protects the one habit the entire product depends on.</p></div>
+        <div class="decision__row"><div class="decision__lab">User benefit</div><p>Users can capture a spend in the moment, before they forget, from wherever they are in the app.</p></div>
+      </div>
+
+      <div class="decision">
+        <div class="decision__head">
+          <div class="decision__num">12</div>
+          <h3>A responsive foundation that syncs and adapts to any device or platform</h3>
+        </div>
+        <div class="decision__row"><div class="decision__lab">Decision</div><p>BFF is built as a responsive web app, with each account&rsquo;s data synced to the cloud so it stays the same on laptop and phone (with a fast local cache for offline responsiveness), a structure designed to adapt to any screen or platform, and now extended into a native iOS app live on the Apple App Store.</p></div>
+        <div class="decision__row"><div class="decision__lab">Why I chose it</div><p>A responsive, cloud-synced foundation adapts to any device instead of being locked to a single platform, and it works instantly with no app-store install standing between a first-time user and the product. Just as importantly, it set up a clean path forward: because the experience and data already scaled across screen sizes and synced in the cloud, extending BFF into a native mobile app built on the same foundation rather than starting over, which is exactly how it shipped to the App Store. Money is something people check in fragments across their day, so it should follow them wherever they are.</p></div>
+        <div class="decision__row"><div class="decision__lab">User benefit</div><p>Users get a consistent, continuous money picture on any device, on the web today and as a native iOS app on the App Store, with the same account and data carrying seamlessly across both.</p></div>
+      </div>
+
+      <div class="decision">
+        <div class="decision__head">
+          <div class="decision__num">13</div>
+          <h3>Decisions behind the build</h3>
+        </div>
+        <div class="decision__row"><div class="decision__lab">Decision</div><p>I built BFF through a back-and-forth partnership between my own front-end programming and Claude Code, an LLM-based coding agent. I started with Claude Code to explore what my Figma designs could look like as working code, then went into the HTML, CSS, and JavaScript myself to shape and refine them.</p></div>
+        <div class="decision__row"><div class="decision__lab">Why I chose it</div><p>Neither approach alone would have done the design justice. Claude Code was a powerful way to turn my designs into a working product, but there were parts of my vision it couldn&rsquo;t bring to life on its own, and in those moments I wrote and adjusted the code myself. Working back and forth, each side did what it does best: the LLM expanded what I could build, and my design judgment and programming skills made sure the result matched what usability testing had shaped. It also gave me hands-on experience with a question I care about as a human factors student: how people and AI systems can work together as collaborators, with the person staying accountable for the final product.</p></div>
+        <div class="decision__row"><div class="decision__lab">User benefit</div><p>Users get a real, working app that matches the design that tested well, down to the details and accessibility controls, rather than a close approximation of it.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING ACTIONS -->
+<section class="section" style="padding-top:0; padding-bottom:40px;">
+  <div class="wrap prose">
+    <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
+      <a href="https://bff-web.netlify.app/" target="_blank" rel="noopener" class="btn btn--primary" style="background:var(--plum); color:#fff;">Launch the live app &#8599;</a>
+      <a href="bff.html" class="btn btn--outline">Back to the case study</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">Mia Vassilovski</div>
+    <div class="footer__links">
+      <a href="mailto:vassilovskim@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/mia-vassilovski-3975a42ab" target="_blank">LinkedIn</a>
+      <a href="assets/Mia-Vassilovski-Resume.pdf" target="_blank">Resume</a>
+    </div>
+    <div class="footer__copy">&copy; 2026 Mia Vassilovski</div>
+  </div>
+</footer>
+
+<script>
+  // Close the mobile nav menu after a link tap, an outside click, or Escape
+  (function () {
+    var menu = document.getElementById('menu');
+    var toggle = document.querySelector('.nav__toggle');
+    if (!menu) return;
+    function close() { menu.classList.remove('open'); }
+    Array.prototype.forEach.call(menu.querySelectorAll('a'), function (a) {
+      a.addEventListener('click', close);
+    });
+    document.addEventListener('click', function (e) {
+      if (menu.classList.contains('open') && !menu.contains(e.target) &&
+          toggle && !toggle.contains(e.target)) { close(); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+</script>
+
+</body>
+</html>

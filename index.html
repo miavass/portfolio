@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mia Vassilovski | UX/UI Designer</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Mia Vassilovski is a UX/UI designer and Human Factors Engineer crafting research-driven, human-centered digital products.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__brand">Mia Vassilovski</a>
+    <button class="nav__toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <nav class="nav__links" id="menu">
+      <a href="index.html" class="is-active">Home</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="assets/Mia-Vassilovski-Resume.pdf" target="_blank">Resume</a>
+      <a href="index.html#contact" class="nav__cta">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <span class="hero__pill">&#10022; UX / UI Designer</span>
+      <h1>Hi, I'm Mia! I design <em>practical, thoughtful</em> products with the <em>user</em> at the forefront. </h1>
+      <p class="hero__sub">A Human Factors Engineer and designer blending psychology, research, and creative visual design to turn complex problems into intuitive interfaces.</p>
+      <div class="hero__actions">
+        <a href="#work" class="btn btn--primary">See my work</a>
+        <a href="#contact" class="btn btn--ghost">Contact me</a>
+      </div>
+    </div>
+    <div class="hero__photo">
+      <span class="hero__blob"></span>
+      <span class="hero__blob hero__blob--2"></span>
+      <img src="assets/headshot.jpg" alt="Portrait of Mia Vassilovski">
+      <!-- <div class="hero__sticker"><span class="dot"></span> Open to full-time UX/UI roles</div> -->
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="sechead">
+      <span class="eyebrow">Selected work</span>
+      <h2>Projects I've researched, designed, and shipped</h2>
+      <p class="lead">A mix of UX research and design, wireframing and prototyping, and built experiences, each grounded with the user in mind.</p>
+    </div>
+
+    <div class="work">
+
+      <!-- Featured: BFF -->
+      <a href="bff.html" class="work__card">
+        <div class="work__thumb thumb--teal">
+          <img src="assets/bff-home.png" alt="BFF budgeting app home screen" style="object-fit:contain; padding:24px 0; background:#E1F5EE;">
+        </div>
+        <div class="work__body">
+          <div class="work__tags">
+            <!-- <span class="tag">Google UX Certificate</span>
+            <span class="tag">End-to-end</span> -->
+            <span class="tag" style="background:var(--plum); color:#fff; border-color:var(--plum);">Live on the App Store</span>
+            <span class="tag">Mobile + Responsive</span>
+            <span class="tag">Lead Designer</span>
+            <span class="tag">Google UX Design Professional Certificate</span>
+          </div>
+          <h3>BFF: Budget-Friendly Finances</h3>
+          <p>A judgment-free budgeting app that helps young adults build healthy, sustainable spending habits, now live on the Apple App Store. Full case study: research, consistent and repeated rounds of usability testing, low-fi and hi-fi prototypes, and a shipped iOS app.</p>
+          <span class="work__link">Read the case study <span class="arrow">&rarr;</span></span>
+        </div>
+      </a>
+
+      <!-- Featured: Neoclease -->
+      <a href="neoclease.html" class="work__card">
+        <div class="work__thumb" style="background:#EAF1F6;">
+          <img src="assets/neoclease-card.png" alt="Neoclease redesigned homepage, Halting genetic diseases, one edit at a time" style="object-fit:contain; padding:22px 26px;">
+        </div>
+        <div class="work__body">
+          <div class="work__tags">
+            <span class="tag">Neoclease internship</span>
+            <span class="tag">Full redesign &amp; migration</span>
+            <span class="tag">UX/UI</span>
+          </div>
+          <h3>Neoclease website redesign</h3>
+          <p>As Marketing Technologist intern, I redesigned Neoclease's website into a clear, responsive, product-minded experience. Full case study: problem framing, information architecture, a reusable design system, responsive build, and a live launch.</p>
+          <span class="work__link">Read the case study <span class="arrow">&rarr;</span></span>
+        </div>
+      </a>
+
+      <!-- CEPAR -->
+      <a href="cepar.html" class="work__card">
+        <div class="work__thumb" style="background:#EAF0FA;">
+          <img src="assets/cepar/home.jpg" alt="CEPAR@Tufts hub prototype homepage, with a plain-language introduction and five 'Where do you want to start?' entry points" style="object-fit:contain; padding:22px 26px;">
+        </div>
+        <div class="work__body">
+          <div class="work__tags">
+            <span class="tag">Client project</span>
+            <span class="tag">Human factors research</span>
+            <span class="tag">Live prototype</span>
+          </div>
+          <h3>CEPAR@Tufts digital hub</h3>
+          <p>A public front door for community-engaged research at Tufts. As my team's Builder, I turned research with five user groups into a working site where anyone can understand CEPAR, find the right researcher, and take a clear next step.</p>
+          <span class="work__link">Read the case study <span class="arrow">&rarr;</span></span>
+        </div>
+      </a>
+
+      <!-- Wearable -->
+      <a href="wearable.html" class="work__card">
+        <div class="work__thumb thumb--plum">
+          <img src="assets/wearable-card.png" alt="Health-tracker wearable app home screen" style="object-fit:contain; padding:18px 0;">
+        </div>
+        <div class="work__body">
+          <div class="work__tags">
+            <span class="tag">Group project</span>
+            <span class="tag">Figma prototype</span>
+            <span class="tag">Interface design</span>
+          </div>
+          <h3>Health-tracker wearable</h3>
+          <p>A holistic health wearable designed through research, prototyping, visual design, and usability testing with a five-person team.</p>
+          <span class="work__link">View project <span class="arrow">&rarr;</span></span>
+        </div>
+      </a>
+
+      <!-- Voting -->
+      <a href="voting.html" class="work__card">
+        <div class="work__thumb thumb--rose">
+          <img src="assets/voting-card.png" alt="Voting interface, presidential ballot screen" style="object-fit:contain; padding:22px 26px;">
+        </div>
+        <div class="work__body">
+          <div class="work__tags">
+            <span class="tag">Group project</span>
+            <span class="tag">Figma prototype</span>
+            <span class="tag">Interface design</span>
+          </div>
+          <h3>Voting interface redesign</h3>
+          <p>An accessible and user-friendly voting interface built from personas and low-fidelity prototypes through iterative usability testing to a final Figma design.</p>
+          <span class="work__link">View project <span class="arrow">&rarr;</span></span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">About me</span>
+      <h2>Understanding people,</h2>
+      <h2>engineering better technology.</h2>
+      <p style="margin:16px 0; color:var(--ink-soft); font-size:1.05rem;">I'm a senior at Tufts University (Class of 2027) pursuing a Bachelor of Science in Engineering Psychology (Human Factors Engineering). I study how people interact with technology and apply those insights to engineer products that are intuitive, inclusive, and meaningful.</p>
+      <p style="color:var(--ink-soft);">I've built my background by combining human-centered design with technical problem-solving. I began as a Human Factors Engineering researcher on the Design Evolution project at the Tufts IDEA Lab before stepping into my current role as Co-Director, where I oversee all seven undergraduate research teams. Three years as a Computer Science Teaching Assistant have strengthened my engineering foundation, and my internship at Neoclease gave me the opportunity to apply these skills to make complex biotech products more accessible. Together, these experiences have shaped my approach to leadership and problem-solving, teaching me how to turn user insights into practical, impactful solutions.</p>
+      <!-- <div class="about__facts">
+        <div class="fact"><div class="n">3.94</div><div class="l">GPA at Tufts University</div></div>
+        <div class="fact"><div class="n">2027</div><div class="l">Expected B.S. graduation</div></div>
+        <div class="fact"><div class="n">2</div><div class="l">Languages beyond English</div></div>
+        <div class="fact"><div class="n">7</div><div class="l">Research teams I co-direct</div></div>
+      </div> -->
+      <a href="assets/Mia-Vassilovski-Resume.pdf"
+          target="_blank"
+          class="btn btn--outline"
+          style="margin-top:28px; background-color:#fff; color:#5B4E7D;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12M7 11l5 5 5-5M5 20h14"/>
+          </svg>
+          Download resume
+      </a>
+    </div>
+          <!-- <a href="assets/Mia-Vassilovski-Resume.pdf" target="_blank" class="btn btn--outline" style="width:100%; justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M5 20h14"/></svg> Download resume</a> -->
+          
+    <!-- <div>
+      <div style="background:#fff; border-radius:var(--radius-lg); padding:30px; box-shadow:var(--shadow);">
+        <h3 style="margin-bottom:18px;">A quick snapshot</h3>
+        <p style="font-size:0.82rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--rose); margin-bottom:6px;">Currently</p>
+        <p style="color:var(--ink-soft); margin-bottom:16px;">Co-Director, Tufts IDEA Lab &middot; studying abroad (Seville &amp; Copenhagen)</p>
+        <p style="font-size:0.82rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--rose); margin-bottom:6px;">Toolkit</p>
+        <p style="color:var(--ink-soft); margin-bottom:16px;">Figma, UX research, prototyping, usability testing, HTML/CSS/JS, C++</p>
+        <p style="font-size:0.82rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--rose); margin-bottom:6px;">Languages</p>
+        <p style="color:var(--ink-soft); margin-bottom:22px;">English &middot; Spanish (Advanced) &middot; ASL (Conversational)</p>
+      </div>
+    </div> -->
+  </div>
+</section>
+
+<!-- CONTACT / CTA -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Contact Me</h2>
+      <p>Let's connect!</p>
+      <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+        <a href="mailto:vassilovskim@gmail.com" class="btn btn--primary">Email</a>
+        <a href="https://www.linkedin.com/in/mia-vassilovski-3975a42ab" target="_blank" class="btn btn--primary">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">Mia Vassilovski</div>
+    <div class="footer__links">
+      <a href="mailto:vassilovskim@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/mia-vassilovski-3975a42ab" target="_blank">LinkedIn</a>
+      <a href="assets/Mia-Vassilovski-Resume.pdf" target="_blank">Resume</a>
+    </div>
+    <div class="footer__copy">&copy; 2026 Mia Vassilovski</div>
+  </div>
+</footer>
+
+<script>
+  // Close the mobile nav menu after a link tap, an outside click, or Escape
+  (function () {
+    var menu = document.getElementById('menu');
+    var toggle = document.querySelector('.nav__toggle');
+    if (!menu) return;
+    function close() { menu.classList.remove('open'); }
+    Array.prototype.forEach.call(menu.querySelectorAll('a'), function (a) {
+      a.addEventListener('click', close);
+    });
+    document.addEventListener('click', function (e) {
+      if (menu.classList.contains('open') && !menu.contains(e.target) &&
+          toggle && !toggle.contains(e.target)) { close(); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+</script>
+
+</body>
+</html>

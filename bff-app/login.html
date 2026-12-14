@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BFF — Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="login">
+<main class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <img class="auth-logo-img" src="bff-logo.png" alt="BFF">
+      <p class="auth-name" hidden>BFF</p>
+      <p class="auth-tag">Budget-Friendly Finances</p>
+    </div>
+
+    <div class="auth-tabs" role="tablist">
+      <button class="auth-tab active" id="tab-signin" role="tab">Sign in</button>
+      <button class="auth-tab" id="tab-signup" role="tab">Create account</button>
+    </div>
+
+    <!-- Sign in -->
+    <form class="auth-form" id="form-signin">
+      <label class="field"><span class="lbl">Email</span><input class="input" id="si-email" type="email" autocomplete="email" placeholder="you@email.com"></label>
+      <label class="field"><span class="lbl">Password</span><input class="input" id="si-pass" type="password" autocomplete="current-password" placeholder="••••••••"></label>
+      <p class="auth-error" id="si-error"></p>
+      <button class="btn btn-primary btn-block btn-lg" id="si-submit" type="submit">Sign in</button>
+      <button class="auth-link" id="si-forgot" type="button">Forgot your password?</button>
+    </form>
+
+    <!-- Reset password (local) -->
+    <form class="auth-form" id="form-reset" hidden>
+      <p class="auth-hint">Enter your account email and choose a new password. This works on this device.</p>
+      <label class="field"><span class="lbl">Email</span><input class="input" id="rs-email" type="email" autocomplete="email" placeholder="you@email.com"></label>
+      <label class="field"><span class="lbl">New password</span><input class="input" id="rs-pass" type="password" autocomplete="new-password" placeholder="At least 6 characters"></label>
+      <p class="auth-error" id="rs-error"></p>
+      <button class="btn btn-primary btn-block btn-lg" id="rs-submit" type="submit">Reset password</button>
+      <button class="auth-link" id="rs-back" type="button">Back to sign in</button>
+    </form>
+
+    <!-- Sign up -->
+    <form class="auth-form" id="form-signup" hidden>
+      <label class="field"><span class="lbl">Name</span><input class="input" id="su-name" autocomplete="name" placeholder="Jordan"></label>
+      <label class="field"><span class="lbl">Email</span><input class="input" id="su-email" type="email" autocomplete="email" placeholder="you@email.com"></label>
+      <label class="field"><span class="lbl">Password</span><input class="input" id="su-pass" type="password" autocomplete="new-password" placeholder="At least 6 characters"></label>
+      <p class="auth-error" id="su-error"></p>
+      <button class="btn btn-primary btn-block btn-lg" id="su-submit" type="submit">Create account</button>
+    </form>
+
+    <p class="auth-foot">Your account and data stay on this device.</p>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="data.js"></script>
+<script>
+  function initLogin() {
+    // Already signed in? Go straight to the app.
+    if (Store.currentUser()) { location.replace('index.html'); return; }
+
+    var tabIn = document.getElementById('tab-signin');
+    var tabUp = document.getElementById('tab-signup');
+    var formIn = document.getElementById('form-signin');
+    var formUp = document.getElementById('form-signup');
+    var formRs = document.getElementById('form-reset');
+    var tabs = document.querySelector('.auth-tabs');
+
+    function show(which) {
+      var signin = which === 'signin', signup = which === 'signup', reset = which === 'reset';
+      tabIn.classList.toggle('active', signin);
+      tabUp.classList.toggle('active', signup);
+      formIn.hidden = !signin;
+      formUp.hidden = !signup;
+      formRs.hidden = !reset;
+      if (tabs) tabs.hidden = reset;
+      document.getElementById('si-error').textContent = '';
+      document.getElementById('su-error').textContent = '';
+      document.getElementById('rs-error').textContent = '';
+    }
+    tabIn.addEventListener('click', function () { show('signin'); });
+    tabUp.addEventListener('click', function () { show('signup'); });
+    document.getElementById('si-forgot').addEventListener('click', function () { show('reset'); });
+    document.getElementById('rs-back').addEventListener('click', function () { show('signin'); });
+
+    formRs.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = document.getElementById('rs-error'); err.textContent = '';
+      Store.resetPassword(
+        document.getElementById('rs-email').value,
+        document.getElementById('rs-pass').value
+      ).then(function () {
+        document.getElementById('si-email').value = document.getElementById('rs-email').value;
+        show('signin');
+        var t = document.getElementById('toast');
+        if (t) { t.textContent = 'Password reset — sign in with your new password.'; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 3200); }
+      }).catch(function (ex) { err.textContent = ex.message; });
+    });
+
+    formIn.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = document.getElementById('si-error'); err.textContent = '';
+      Store.signIn({
+        email: document.getElementById('si-email').value,
+        password: document.getElementById('si-pass').value
+      }).then(function () { location.replace('index.html'); })
+        .catch(function (ex) { err.textContent = ex.message; });
+    });
+
+    formUp.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = document.getElementById('su-error'); err.textContent = '';
+      Store.signUp({
+        name: document.getElementById('su-name').value,
+        email: document.getElementById('su-email').value,
+        password: document.getElementById('su-pass').value
+      }).then(function () { location.replace('index.html'); })
+        .catch(function (ex) { err.textContent = ex.message; });
+    });
+  }
+</script>
+<script src="app.js"></script>
+</body>
+</html>

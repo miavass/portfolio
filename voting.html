@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voting Interface Redesign — Case Study · Mia Vassilovski</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="A group interface-design project: an accessible voting interface built through personas, paper prototyping, and iterative usability testing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__brand">Mia Vassilovski</a>
+    <button class="nav__toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <nav class="nav__links" id="menu">
+      <a href="index.html">Home</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="assets/Mia-Vassilovski-Resume.pdf" target="_blank">Resume</a>
+      <a href="index.html#contact" class="nav__cta">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<!-- IN-PAGE SECTION NAV -->
+<div class="subnav">
+  <div class="subnav__inner">
+    <a href="index.html#work" class="subnav__back">&larr; Back to work</a>
+    <button class="subnav__toggle" aria-expanded="false" aria-controls="subnavLinks" onclick="var o=this.getAttribute('aria-expanded')==='true'; this.setAttribute('aria-expanded', o?'false':'true'); document.getElementById('subnavLinks').classList.toggle('open')">On this page <span class="chev">&#9662;</span></button>
+    <div class="subnav__links" id="subnavLinks">
+      <a href="#overview">Overview</a>
+      <a href="#process">Process</a>
+      <a href="#artifacts">Project artifacts</a>
+    </div>
+  </div>
+</div>
+
+<section class="cs-hero">
+  <div class="wrap prose">
+    <span class="eyebrow">Computer Interface Design · Redesigning the Voting Experience</span>
+    <h1>Designing a clearer, more accessible voting interface</h1>
+    <p class="lead">A digital voting experience designed to reduce errors and confusion, built from UX research and prototypes through repeated rounds of usability testing.</p>
+  </div>
+  <div class="wrap" style="margin-top:36px;">
+    <div class="cs-hero__meta">
+      <div><div class="k">My role</div><div class="v">UX Researcher &amp; Designer</div></div>
+      <div><div class="k">Type</div><div class="v">Computer Interface Design: Redesigning the Voting Experience group project</div></div>
+      <div><div class="k">Deliverables</div><div class="v">Paper prototype, persona sheets, UX research, documentation of design choices, high-fidelity prototype</div></div>
+      <div><div class="k">Focus</div><div class="v">Accessibility &amp; clarity</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- <section class="section--tight">
+  <div class="wrap">
+    <div class="cs-banner thumb--rose" style="min-height:280px;">
+      <div style="text-align:center; padding:40px;">
+        <svg width="88" height="88" viewBox="0 0 24 24" fill="none" stroke="#99355A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l2.5 2.5L16 9"/></svg>
+        <p style="color:var(--rose-dk); font-weight:500; margin-top:12px;">Voting interface, final Figma design</p>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+<section class="section band-cream" id="overview">
+  <div class="wrap prose">
+    <span class="eyebrow">Overview</span>
+    <h2>The challenge</h2>
+    <p>Voting interfaces carry unusually high stakes: a confusing layout or ambiguous control can change the outcome of an election. Our team set out to design an interface that was clear, accessible, and error-resistant for a wide range of voters.</p>
+    <p>I contributed to research and personas, paper prototyping, documentation of our design decisions, final mockups and high-fidelity prototypes, and multiple rounds of usability testing that reshaped the wireframes at every stage.</p>
+
+    <div class="callout callout--plum">
+      <div class="lab">Approach</div>
+      <p style="margin:0; color:var(--ink);">We grounded every decision in research and testing, lots of usability testing and revised wireframes at each stage, rather than assumptions, so the final design reflected how real voters actually navigated the flow.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section band-rose" id="process">
+  <div class="wrap prose">
+    <span class="eyebrow">Process</span>
+    <h2>An iteration-driven flow</h2>
+  </div>
+  <div class="wrap" style="margin-top:24px;">
+    <div class="grid-2">
+      <div class="mini"><div class="num">1</div><h4>Research &amp; personas</h4><p>Understanding the range of voters, different ages, abilities, and comfort levels with technology, to design for inclusivity from the start.</p></div>
+      <div class="mini"><div class="num">2</div><h4>Paper prototyping</h4><p>Rapid low-fidelity sketches to test the ballot flow and catch confusion before investing in high-fidelity design.</p></div>
+      <div class="mini"><div class="num">3</div><h4>Documented decisions</h4><p>Every design choice recorded with its rationale, so trade-offs stayed transparent and defensible.</p></div>
+      <div class="mini"><div class="num">4</div><h4>Iterative usability testing</h4><p>Repeated rounds of testing with revised wireframes at each stage, converging on a clear, error-resistant final design.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section band-cream" id="artifacts">
+  <div class="wrap prose">
+    <span class="eyebrow">Explore the work</span>
+    <h2>Project artifacts</h2>
+    <p>The full set of deliverables from research through final design:</p>
+    <div style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">
+      <a href="https://www.figma.com/proto/b6F6llQhFivr6TSdO0eG12/Voting-Interface-Design?node-id=30-32&page-id=0%3A1&starting-point-node-id=30%3A32&t=PgbK3IOsxKLEKtmC-1" target="_blank" class="btn btn--primary" style="justify-content:space-between; width:100%;">Final Figma prototype <span>&#8599;</span></a>
+      <a href="https://docs.google.com/presentation/d/1xARY1qHvbi0FKSoMQ0CfX7pl1AKQcUyNzy7N06CoxZ4/edit?usp=sharing" target="_blank" class="btn btn--outline" style="justify-content:space-between; width:100%;">Research &amp; personas <span>&#8599;</span></a>
+      <a href="https://docs.google.com/document/d/1SoKcBpBLyOQnsr7ZXsd5gAB3Dq48FFAEuqztLYtb4-0/edit?usp=sharing" target="_blank" class="btn btn--outline" style="justify-content:space-between; width:100%;">Paper prototype <span>&#8599;</span></a>
+      <a href="https://docs.google.com/document/d/1O7hhXC6oM0-mjRL-THP5Ukr4TSksMFHJ95OBfN5BOLg/edit?usp=sharing" target="_blank" class="btn btn--outline" style="justify-content:space-between; width:100%;">Documentation of design choices <span>&#8599;</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Want to see more?</h2>
+      <p>Take a look at my other projects or get in touch.</p>
+      <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+        <a href="bff.html" class="btn btn--primary">Read the BFF case study</a>
+        <a href="index.html#work" class="btn btn--ghost" style="background:rgba(255,255,255,0.18); color:#fff;">All work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">Mia Vassilovski</div>
+    <div class="footer__links">
+      <a href="mailto:vassilovskim@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/mia-vassilovski-3975a42ab" target="_blank">LinkedIn</a>
+      <a href="assets/Mia-Vassilovski-Resume.pdf" target="_blank">Resume</a>
+    </div>
+    <div class="footer__copy">&copy; 2026 Mia Vassilovski</div>
+  </div>
+</footer>
+
+<script>
+  // Scrollspy: highlight the current section in the sticky subnav
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.subnav__links a[href^="#"]'));
+    if (!links.length) return;
+    var panel = document.getElementById('subnavLinks');
+    var toggle = document.querySelector('.subnav__toggle');
+    function closePanel() {
+      if (panel) panel.classList.remove('open');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    }
+    links.forEach(function (a) { a.addEventListener('click', closePanel); });
+    document.addEventListener('click', function (e) {
+      if (panel && panel.classList.contains('open') &&
+          !panel.contains(e.target) && !toggle.contains(e.target)) {
+        closePanel();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closePanel();
+    });
+    var map = {};
+    links.forEach(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      var sec = document.getElementById(id);
+      if (sec) map[id] = a;
+    });
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          links.forEach(function (l) { l.classList.remove('is-active'); });
+          if (map[e.target.id]) map[e.target.id].classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    Object.keys(map).forEach(function (id) { obs.observe(document.getElementById(id)); });
+  })();
+</script>
+
+<script>
+  // Close the mobile nav menu after a link tap, an outside click, or Escape
+  (function () {
+    var menu = document.getElementById('menu');
+    var toggle = document.querySelector('.nav__toggle');
+    if (!menu) return;
+    function close() { menu.classList.remove('open'); }
+    Array.prototype.forEach.call(menu.querySelectorAll('a'), function (a) {
+      a.addEventListener('click', close);
+    });
+    document.addEventListener('click', function (e) {
+      if (menu.classList.contains('open') && !menu.contains(e.target) &&
+          toggle && !toggle.contains(e.target)) { close(); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+</script>
+
+</body>
+</html>

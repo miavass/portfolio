@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Development Projects — Mia Vassilovski</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Built web projects where design meets code: a deployed Smart Habit Tracker and front-end builds in HTML, CSS, and JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__brand">Mia Vassilovski</a>
+    <button class="nav__toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <nav class="nav__links" id="menu">
+      <a href="index.html">Home</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="assets/Mia-Vassilovski-Resume.pdf" target="_blank">Resume</a>
+      <a href="index.html#contact" class="nav__cta">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<!-- IN-PAGE SECTION NAV -->
+<div class="subnav">
+  <div class="subnav__inner">
+    <a href="index.html#work" class="subnav__back">&larr; Back to work</a>
+    <button class="subnav__toggle" aria-expanded="false" aria-controls="subnavLinks" onclick="var o=this.getAttribute('aria-expanded')==='true'; this.setAttribute('aria-expanded', o?'false':'true'); document.getElementById('subnavLinks').classList.toggle('open')">On this page <span class="chev">&#9662;</span></button>
+    <div class="subnav__links" id="subnavLinks">
+      <a href="#featured">Smart Habit Tracker</a>
+      <a href="#why">Why this matters</a>
+    </div>
+  </div>
+</div>
+
+<section class="cs-hero">
+  <div class="wrap prose">
+    <span class="eyebrow">Web Programming</span>
+    <h1>Where design meets code</h1>
+    <p class="lead">I don't just hand off mockups, I build. These front-end projects show me taking interfaces from design into working, deployed code with HTML, CSS, and JavaScript.</p>
+  </div>
+</section>
+
+<!-- FEATURED: Smart Habit Tracker -->
+<section class="section" id="featured">
+  <div class="wrap prose">
+    <span class="eyebrow">Featured build</span>
+    <h2>Smart Habit Tracker</h2>
+    <p>A transactional web app that helps students manage their mental health and well-being through personalized habit tracking, reminders, and analytics. Balancing school, social life, and self-care can be overwhelming, so the app encourages students to build healthy routines that support both their well-being and academic success.</p>
+    <p>Users can set daily or weekly goals, track mood, stress levels, and study habits, and get insights into their emotional and academic patterns over time.</p>
+
+    <div class="callout callout--teal">
+      <div class="lab">My role</div>
+      <p style="margin:0; color:var(--ink);">Team project with Claire Zhang, Claire Lee, and Tsion Tessema. We applied database management, API integration, and server-side programming to build a practical, impactful tool, deployed live on Heroku.</p>
+    </div>
+  </div>
+
+  <div class="wrap prose" style="margin-top:16px;">
+    <h3>Key features</h3>
+  </div>
+  <div class="wrap" style="margin-top:16px;">
+    <div class="grid-2">
+      <div class="mini"><div class="num">&#10022;</div><h4>Custom habits &amp; goals</h4><p>Track self-care (mindfulness, journaling, hydration), academic (study sessions, breaks), and social habits in one place.</p></div>
+      <div class="mini"><div class="num">&#10022;</div><h4>Mood &amp; stress tracking</h4><p>Log daily stress, emotions, and reflections to reveal patterns over time.</p></div>
+      <div class="mini"><div class="num">&#10022;</div><h4>Study &amp; focus analytics</h4><p>Insights into productivity, sleep, and their impact on mental well-being.</p></div>
+      <div class="mini"><div class="num">&#10022;</div><h4>Smart reminders &amp; affirmations</h4><p>Gentle nudges for self-care and study breaks, plus motivational messages tuned to logged emotions.</p></div>
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-top:32px; text-align:center;">
+    <a href="https://jumbo-habits-58eb1364879d.herokuapp.com/index.html" target="_blank" class="btn btn--primary">View the live app &#8599;</a>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="why">
+  <div class="wrap prose">
+    <span class="eyebrow">Why this matters</span>
+    <h2>A designer who understands the build</h2>
+    <p>Coding my own designs makes me a stronger UX/UI designer. I know what's feasible, I can speak the language of engineers, and I can prototype ideas in real code, not just static screens. It keeps my designs grounded in what can actually ship.</p>
+    <div class="chips" style="margin-top:20px;">
+      <span class="chip chip--plum">HTML</span>
+      <span class="chip chip--rose">CSS</span>
+      <span class="chip chip--teal">JavaScript</span>
+      <span class="chip chip--peach">Responsive layout</span>
+      <span class="chip chip--plum">API integration</span>
+      <span class="chip chip--rose">Deployment</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Want to see more?</h2>
+      <p>Take a look at my design case studies or get in touch.</p>
+      <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+        <a href="bff.html" class="btn btn--primary">Read the BFF case study</a>
+        <a href="index.html#work" class="btn btn--ghost" style="background:rgba(255,255,255,0.18); color:#fff;">All work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">Mia Vassilovski</div>
+    <div class="footer__links">
+      <a href="mailto:vassilovskim@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/mia-vassilovski-3975a42ab" target="_blank">LinkedIn</a>
+      <a href="assets/Mia-Vassilovski-Resume.pdf" target="_blank">Resume</a>
+    </div>
+    <div class="footer__copy">&copy; 2026 Mia Vassilovski</div>
+  </div>
+</footer>
+
+<script>
+  // Scrollspy: highlight the current section in the sticky subnav
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.subnav__links a[href^="#"]'));
+    if (!links.length) return;
+    var panel = document.getElementById('subnavLinks');
+    var toggle = document.querySelector('.subnav__toggle');
+    function closePanel() {
+      if (panel) panel.classList.remove('open');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    }
+    links.forEach(function (a) { a.addEventListener('click', closePanel); });
+    document.addEventListener('click', function (e) {
+      if (panel && panel.classList.contains('open') &&
+          !panel.contains(e.target) && !toggle.contains(e.target)) {
+        closePanel();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closePanel();
+    });
+    var map = {};
+    links.forEach(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      var sec = document.getElementById(id);
+      if (sec) map[id] = a;
+    });
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          links.forEach(function (l) { l.classList.remove('is-active'); });
+          if (map[e.target.id]) map[e.target.id].classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    Object.keys(map).forEach(function (id) { obs.observe(document.getElementById(id)); });
+  })();
+</script>
+
+<script>
+  // Close the mobile nav menu after a link tap, an outside click, or Escape
+  (function () {
+    var menu = document.getElementById('menu');
+    var toggle = document.querySelector('.nav__toggle');
+    if (!menu) return;
+    function close() { menu.classList.remove('open'); }
+    Array.prototype.forEach.call(menu.querySelectorAll('a'), function (a) {
+      a.addEventListener('click', close);
+    });
+    document.addEventListener('click', function (e) {
+      if (menu.classList.contains('open') && !menu.contains(e.target) &&
+          toggle && !toggle.contains(e.target)) { close(); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+</script>
+
+</body>
+</html>
